@@ -1,5 +1,4 @@
 # Show Stata as the repository language on GitHub
 *.do linguist-language=Stata
-*.rtf linguist-vendored
 *.smcl linguist-vendored
 *.txt linguist-documentation
