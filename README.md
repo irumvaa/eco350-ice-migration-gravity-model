@@ -18,18 +18,12 @@ The paper asks whether people move away from, or toward, states with more immigr
 |---|---|
 | `paper/` | The final paper, corrected copy with an abstract. |
 | `1_Stata_Log_Files/` | Stata logs (.smcl) and PDF copies for each stage of the analysis. |
-| `2_Do_Files/` | The four do-files that produced the logs. Run them in numeric order. |
 | `3_Stata_Data_Files/` | Starting data, final data, final data plus regional price parities, and the regional price parity input file. |
 | `4_Outreg_Tables_Used_in_Paper/` | The tables exported from Stata that appear in the paper. |
 
-## Running the analysis
+## Code
 
-1. Copy the files from `3_Stata_Data_Files/` into the same folder as the do-files, or set Stata's working directory to a folder that holds both. The do-files use file names without folder paths.
-2. Run the do-files in numeric order, from 1 to 4.
-3. Do-file 1 starts from the starting data, builds the final data file, and runs regressions 1 to 4. Do-file 2 reads the final data and runs regressions 5 to 8 and the tests. Do-file 4 merges regional price parities into the final data (Table A5).
-4. Do-file 3 (Table A4) needs a second data workbook that is not in this repository, so it will not run here. Its log and output table are included.
-
-I have not re-run the do-files since renaming the files for this folder. Only the data file and do-file names were changed inside them.
+The do-files are not included in this repository. The Stata logs in `1_Stata_Log_Files/` show every command and result behind the paper.
 
 ## Data sources
 
@@ -38,4 +32,4 @@ The source tables are not stored here. The data come from Census state-to-state 
 ## Notes
 
 - The data set was built together with classmates. The regressions, tables, literature review and paper are my own work.
-- Stata is needed to open the `.dta` files and run the do-files. The `.smcl` logs open in Stata's viewer, and the PDF copies open anywhere.
+- Stata is needed to open the `.dta` files. The `.smcl` logs open in Stata's viewer, and the PDF copies open anywhere.
