@@ -1,0 +1,145 @@
+{smcl}
+{txt}{sf}{ul off}{.-}
+      name:  {res}<unnamed>
+       {txt}log:  {res}C:\Users\irumvaa\Downloads\final_groupdata_log.smcl
+  {txt}log type:  {res}smcl
+ {txt}opened on:  {res} 5 Dec 2026, 03:41:00
+
+{com}. local f "Interstate_Migration_2024_states_data_update_true_data.xlsx"
+
+. 
+. confirm file "`f'"
+
+. import excel using "`f'", sheet("states") firstrow clear
+{res}{text}(14 vars, 48 obs)
+
+{com}. 
+. summarize Enf
+
+{txt}    Variable {c |}        Obs        Mean    Std. dev.       Min        Max
+{hline 13}{c +}{hline 57}
+{space 9}Enf {c |}{res}         48    5.895708    5.357212   .5672663   29.39447
+
+{com}. 
+. local mE = r(mean)
+
+. 
+. summarize FB_pct
+
+{txt}    Variable {c |}        Obs        Mean    Std. dev.       Min        Max
+{hline 13}{c +}{hline 57}
+{space 6}FB_pct {c |}{res}         48    10.20078    6.425847   2.104714   27.64817
+
+{com}. 
+. local mF = r(mean)
+
+. 
+. 
+. 
+. import excel using "`f'", sheet("data") firstrow clear
+{res}{text}(41 vars, 2,043 obs)
+
+{com}. 
+. foreach s in o d {c -(}
+{txt}  2{com}. 
+.     gen Enf_`s'_c   = Enf_`s' - `mE'
+{txt}  3{com}. 
+.     gen FB_`s'_c    = FBpct_`s' - `mF'
+{txt}  4{com}. 
+.     gen EnfFB_`s'_c = Enf_`s'_c * FB_`s'_c
+{txt}  5{com}. 
+. {c )-}
+
+. regress ln_Migrants ln_Pop_o ln_Pop_d ln_Dist Unemp_o Unemp_d ln_Income_o ln_Income_d Enf_o_c Enf_d_c FB_o_c FB_d_c EnfFB_o_c EnfFB_d_c ln_Rent_o ln_Rent_d MW_o South_o West_o MW_d South_d West_d
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}     2,043
+{txt}{hline 13}{c +}{hline 34}   F(21, 2021)     = {res}   173.08
+{txt}       Model {c |} {res} 8313.49518        21  395.880723   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 4622.60581     2,021   2.2872864   {txt}R-squared       ={res}    0.6427
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.6389
+{txt}       Total {c |} {res}  12936.101     2,042  6.33501518   {txt}Root MSE        =   {res} 1.5124
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1} ln_Migrants{col 14}{c |} Coefficient{col 26}  Std. err.{col 38}      t{col 46}   P>|t|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 4}ln_Pop_o {c |}{col 14}{res}{space 2} 1.441848{col 26}{space 2}  .055351{col 37}{space 1}   26.05{col 46}{space 3}0.000{col 54}{space 4} 1.333297{col 67}{space 3} 1.550399
+{txt}{space 4}ln_Pop_d {c |}{col 14}{res}{space 2} 1.252969{col 26}{space 2} .0560882{col 37}{space 1}   22.34{col 46}{space 3}0.000{col 54}{space 4} 1.142972{col 67}{space 3} 1.362966
+{txt}{space 5}ln_Dist {c |}{col 14}{res}{space 2}-1.567128{col 26}{space 2} .0521526{col 37}{space 1}  -30.05{col 46}{space 3}0.000{col 54}{space 4}-1.669407{col 67}{space 3} -1.46485
+{txt}{space 5}Unemp_o {c |}{col 14}{res}{space 2} -.302239{col 26}{space 2} .0604533{col 37}{space 1}   -5.00{col 46}{space 3}0.000{col 54}{space 4}-.4207962{col 67}{space 3}-.1836817
+{txt}{space 5}Unemp_d {c |}{col 14}{res}{space 2}-.2203273{col 26}{space 2} .0603786{col 37}{space 1}   -3.65{col 46}{space 3}0.000{col 54}{space 4}-.3387381{col 67}{space 3}-.1019166
+{txt}{space 1}ln_Income_o {c |}{col 14}{res}{space 2} .2453268{col 26}{space 2} .6116663{col 37}{space 1}    0.40{col 46}{space 3}0.688{col 54}{space 4}-.9542355{col 67}{space 3} 1.444889
+{txt}{space 1}ln_Income_d {c |}{col 14}{res}{space 2}-.0303306{col 26}{space 2} .6058126{col 37}{space 1}   -0.05{col 46}{space 3}0.960{col 54}{space 4}-1.218413{col 67}{space 3} 1.157752
+{txt}{space 5}Enf_o_c {c |}{col 14}{res}{space 2} .0185325{col 26}{space 2} .0166746{col 37}{space 1}    1.11{col 46}{space 3}0.267{col 54}{space 4}-.0141687{col 67}{space 3} .0512338
+{txt}{space 5}Enf_d_c {c |}{col 14}{res}{space 2} .0239492{col 26}{space 2} .0166947{col 37}{space 1}    1.43{col 46}{space 3}0.152{col 54}{space 4}-.0087914{col 67}{space 3} .0566898
+{txt}{space 6}FB_o_c {c |}{col 14}{res}{space 2} .0139418{col 26}{space 2} .0127949{col 37}{space 1}    1.09{col 46}{space 3}0.276{col 54}{space 4}-.0111507{col 67}{space 3} .0390343
+{txt}{space 6}FB_d_c {c |}{col 14}{res}{space 2}-.0062845{col 26}{space 2} .0128966{col 37}{space 1}   -0.49{col 46}{space 3}0.626{col 54}{space 4}-.0315764{col 67}{space 3} .0190075
+{txt}{space 3}EnfFB_o_c {c |}{col 14}{res}{space 2} .0041854{col 26}{space 2} .0020719{col 37}{space 1}    2.02{col 46}{space 3}0.044{col 54}{space 4}  .000122{col 67}{space 3} .0082487
+{txt}{space 3}EnfFB_d_c {c |}{col 14}{res}{space 2} .0060202{col 26}{space 2} .0020587{col 37}{space 1}    2.92{col 46}{space 3}0.003{col 54}{space 4} .0019828{col 67}{space 3} .0100576
+{txt}{space 3}ln_Rent_o {c |}{col 14}{res}{space 2} .3043078{col 26}{space 2} .4988889{col 37}{space 1}    0.61{col 46}{space 3}0.542{col 54}{space 4}-.6740825{col 67}{space 3} 1.282698
+{txt}{space 3}ln_Rent_d {c |}{col 14}{res}{space 2} .8825461{col 26}{space 2} .5003372{col 37}{space 1}    1.76{col 46}{space 3}0.078{col 54}{space 4}-.0986844{col 67}{space 3} 1.863777
+{txt}{space 8}MW_o {c |}{col 14}{res}{space 2} .4920472{col 26}{space 2} .1338596{col 37}{space 1}    3.68{col 46}{space 3}0.000{col 54}{space 4}   .22953{col 67}{space 3} .7545644
+{txt}{space 5}South_o {c |}{col 14}{res}{space 2} .2236772{col 26}{space 2} .1361736{col 37}{space 1}    1.64{col 46}{space 3}0.101{col 54}{space 4}-.0433781{col 67}{space 3} .4907326
+{txt}{space 6}West_o {c |}{col 14}{res}{space 2} 1.707945{col 26}{space 2} .1357737{col 37}{space 1}   12.58{col 46}{space 3}0.000{col 54}{space 4} 1.441674{col 67}{space 3} 1.974216
+{txt}{space 8}MW_d {c |}{col 14}{res}{space 2} .3132942{col 26}{space 2}  .133849{col 37}{space 1}    2.34{col 46}{space 3}0.019{col 54}{space 4} .0507977{col 67}{space 3} .5757907
+{txt}{space 5}South_d {c |}{col 14}{res}{space 2} .3981109{col 26}{space 2} .1357151{col 37}{space 1}    2.93{col 46}{space 3}0.003{col 54}{space 4} .1319548{col 67}{space 3} .6642669
+{txt}{space 6}West_d {c |}{col 14}{res}{space 2} 1.362584{col 26}{space 2} .1355494{col 37}{space 1}   10.05{col 46}{space 3}0.000{col 54}{space 4} 1.096753{col 67}{space 3} 1.628415
+{txt}{space 7}_cons {c |}{col 14}{res}{space 2}-34.14559{col 26}{space 2} 7.449982{col 37}{space 1}   -4.58{col 46}{space 3}0.000{col 54}{space 4}-48.75604{col 67}{space 3}-19.53514
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. outreg2 using fp_table_groupdata, replace word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table_groupdata.rtf"'"':fp_table_groupdata.rtf}
+{browse `"C:\Users\irumvaa\Downloads"' :dir}{com} : {txt}{stata `"seeout using "fp_table_groupdata.txt""':seeout}
+
+{com}. shellout using `"fp_table_groupdata.rtf"'
+
+. regress ln_Migrants ln_Pop_o ln_Pop_d ln_Dist Unemp_o Unemp_d ln_Income_o ln_Income_d Enf_o_c Enf_d_c FB_o_c FB_d_c EnfFB_o_c EnfFB_d_c ln_Rent_o ln_Rent_d MW_o South_o West_o MW_d South_d West_d, robust
+
+{txt}Linear regression                               Number of obs     = {res}     2,043
+                                                {txt}F(21, 2021)       =  {res}   112.17
+                                                {txt}Prob > F          = {res}    0.0000
+                                                {txt}R-squared         = {res}    0.6427
+                                                {txt}Root MSE          =    {res} 1.5124
+
+{txt}{hline 13}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 14}{c |}{col 26}    Robust
+{col 1} ln_Migrants{col 14}{c |} Coefficient{col 26}  std. err.{col 38}      t{col 46}   P>|t|{col 54}     [95% con{col 67}f. interval]
+{hline 13}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 4}ln_Pop_o {c |}{col 14}{res}{space 2} 1.441848{col 26}{space 2} .0670696{col 37}{space 1}   21.50{col 46}{space 3}0.000{col 54}{space 4} 1.310315{col 67}{space 3} 1.573381
+{txt}{space 4}ln_Pop_d {c |}{col 14}{res}{space 2} 1.252969{col 26}{space 2} .0653822{col 37}{space 1}   19.16{col 46}{space 3}0.000{col 54}{space 4} 1.124746{col 67}{space 3} 1.381193
+{txt}{space 5}ln_Dist {c |}{col 14}{res}{space 2}-1.567128{col 26}{space 2} .0506312{col 37}{space 1}  -30.95{col 46}{space 3}0.000{col 54}{space 4}-1.666423{col 67}{space 3}-1.467834
+{txt}{space 5}Unemp_o {c |}{col 14}{res}{space 2} -.302239{col 26}{space 2} .0606818{col 37}{space 1}   -4.98{col 46}{space 3}0.000{col 54}{space 4}-.4212444{col 67}{space 3}-.1832335
+{txt}{space 5}Unemp_d {c |}{col 14}{res}{space 2}-.2203273{col 26}{space 2} .0618589{col 37}{space 1}   -3.56{col 46}{space 3}0.000{col 54}{space 4}-.3416413{col 67}{space 3}-.0990134
+{txt}{space 1}ln_Income_o {c |}{col 14}{res}{space 2} .2453268{col 26}{space 2} .6215663{col 37}{space 1}    0.39{col 46}{space 3}0.693{col 54}{space 4}-.9736507{col 67}{space 3} 1.464304
+{txt}{space 1}ln_Income_d {c |}{col 14}{res}{space 2}-.0303306{col 26}{space 2} .6239595{col 37}{space 1}   -0.05{col 46}{space 3}0.961{col 54}{space 4}-1.254002{col 67}{space 3}  1.19334
+{txt}{space 5}Enf_o_c {c |}{col 14}{res}{space 2} .0185325{col 26}{space 2} .0136188{col 37}{space 1}    1.36{col 46}{space 3}0.174{col 54}{space 4}-.0081758{col 67}{space 3} .0452408
+{txt}{space 5}Enf_d_c {c |}{col 14}{res}{space 2} .0239492{col 26}{space 2} .0143613{col 37}{space 1}    1.67{col 46}{space 3}0.096{col 54}{space 4}-.0042153{col 67}{space 3} .0521137
+{txt}{space 6}FB_o_c {c |}{col 14}{res}{space 2} .0139418{col 26}{space 2}  .012396{col 37}{space 1}    1.12{col 46}{space 3}0.261{col 54}{space 4}-.0103686{col 67}{space 3} .0382521
+{txt}{space 6}FB_d_c {c |}{col 14}{res}{space 2}-.0062845{col 26}{space 2} .0123303{col 37}{space 1}   -0.51{col 46}{space 3}0.610{col 54}{space 4}-.0304659{col 67}{space 3}  .017897
+{txt}{space 3}EnfFB_o_c {c |}{col 14}{res}{space 2} .0041854{col 26}{space 2} .0015758{col 37}{space 1}    2.66{col 46}{space 3}0.008{col 54}{space 4}  .001095{col 67}{space 3} .0072757
+{txt}{space 3}EnfFB_d_c {c |}{col 14}{res}{space 2} .0060202{col 26}{space 2} .0017646{col 37}{space 1}    3.41{col 46}{space 3}0.001{col 54}{space 4} .0025595{col 67}{space 3} .0094809
+{txt}{space 3}ln_Rent_o {c |}{col 14}{res}{space 2} .3043078{col 26}{space 2} .5851588{col 37}{space 1}    0.52{col 46}{space 3}0.603{col 54}{space 4}-.8432697{col 67}{space 3} 1.451885
+{txt}{space 3}ln_Rent_d {c |}{col 14}{res}{space 2} .8825461{col 26}{space 2}  .574258{col 37}{space 1}    1.54{col 46}{space 3}0.124{col 54}{space 4}-.2436534{col 67}{space 3} 2.008746
+{txt}{space 8}MW_o {c |}{col 14}{res}{space 2} .4920472{col 26}{space 2}  .139064{col 37}{space 1}    3.54{col 46}{space 3}0.000{col 54}{space 4} .2193235{col 67}{space 3} .7647709
+{txt}{space 5}South_o {c |}{col 14}{res}{space 2} .2236772{col 26}{space 2} .1457009{col 37}{space 1}    1.54{col 46}{space 3}0.125{col 54}{space 4}-.0620625{col 67}{space 3}  .509417
+{txt}{space 6}West_o {c |}{col 14}{res}{space 2} 1.707945{col 26}{space 2} .1612394{col 37}{space 1}   10.59{col 46}{space 3}0.000{col 54}{space 4} 1.391732{col 67}{space 3} 2.024158
+{txt}{space 8}MW_d {c |}{col 14}{res}{space 2} .3132942{col 26}{space 2} .1408227{col 37}{space 1}    2.22{col 46}{space 3}0.026{col 54}{space 4} .0371214{col 67}{space 3} .5894669
+{txt}{space 5}South_d {c |}{col 14}{res}{space 2} .3981109{col 26}{space 2} .1410421{col 37}{space 1}    2.82{col 46}{space 3}0.005{col 54}{space 4} .1215078{col 67}{space 3}  .674714
+{txt}{space 6}West_d {c |}{col 14}{res}{space 2} 1.362584{col 26}{space 2} .1532653{col 37}{space 1}    8.89{col 46}{space 3}0.000{col 54}{space 4} 1.062009{col 67}{space 3} 1.663158
+{txt}{space 7}_cons {c |}{col 14}{res}{space 2}-34.14559{col 26}{space 2} 6.921491{col 37}{space 1}   -4.93{col 46}{space 3}0.000{col 54}{space 4}-47.71959{col 67}{space 3}-20.57159
+{txt}{hline 13}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. outreg2 using fp_table_groupdata, word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table_groupdata.rtf"'"':fp_table_groupdata.rtf}
+{browse `"C:\Users\irumvaa\Downloads"' :dir}{com} : {txt}{stata `"seeout using "fp_table_groupdata.txt""':seeout}
+
+{com}. shellout using `"fp_table_groupdata.rtf"'
+
+. log close
+      {txt}name:  {res}<unnamed>
+       {txt}log:  {res}C:\Users\irumvaa\Downloads\final_groupdata_log.smcl
+  {txt}log type:  {res}smcl
+ {txt}closed on:  {res} 5 Dec 2026, 03:47:56
+{txt}{.-}
+{smcl}
+{txt}{sf}{ul off}

@@ -1,0 +1,454 @@
+{smcl}
+{txt}{sf}{ul off}{.-}
+      name:  {res}<unnamed>
+       {txt}log:  {res}C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\FInal Paper RPP test\rpp_log.smcl
+  {txt}log type:  {res}smcl
+ {txt}opened on:  {res} 8 Dec 2026, 13:58:21
+
+{com}. use rpp_state_2024.dta, clear
+
+. 
+. rename state orig
+{res}
+{com}. 
+. rename rpp rpp_orig
+{res}
+{com}. 
+. rename ln_rpp ln_rpp_orig
+{res}
+{com}. 
+. save rpp_orig_help.dta, replace
+{txt}{p 0 4 2}
+(file {bf}
+rpp_orig_help.dta{rm}
+not found)
+{p_end}
+{p 0 4 2}
+file {bf}
+rpp_orig_help.dta{rm}
+saved
+{p_end}
+
+{com}. use rpp_state_2024.dta, clear
+
+. rename state dest
+{res}
+{com}. 
+. rename rpp rpp_dest
+{res}
+{com}. 
+. rename ln_rpp ln_rpp_dest
+{res}
+{com}. 
+. save rpp_dest_help.dta, replace
+{txt}{p 0 4 2}
+(file {bf}
+rpp_dest_help.dta{rm}
+not found)
+{p_end}
+{p 0 4 2}
+file {bf}
+rpp_dest_help.dta{rm}
+saved
+{p_end}
+
+{com}. use gravity_migration.dta, clear
+{txt}(state to state migration 2024)
+
+{com}. 
+. merge m:1 orig using rpp_orig_help.dta, keep(master match) generate(merge_o)
+{res}{txt}{p 0 7 2}
+(variable
+{bf:orig} was {bf:str14}, now {bf:str20} to accommodate using data's values)
+{p_end}
+
+{col 5}Result{col 33}Number of obs
+{col 5}{hline 41}
+{col 5}Not matched{col 30}{res}               0
+{txt}{col 5}Matched{col 30}{res}           2,043{txt}  (merge_o==3)
+{col 5}{hline 41}
+
+{com}. 
+. assert merge_o == 3
+
+. 
+. merge m:1 dest using rpp_dest_help.dta, keep(master match) generate(merge_d)
+{res}{txt}{p 0 7 2}
+(variable
+{bf:dest} was {bf:str14}, now {bf:str20} to accommodate using data's values)
+{p_end}
+
+{col 5}Result{col 33}Number of obs
+{col 5}{hline 41}
+{col 5}Not matched{col 30}{res}               0
+{txt}{col 5}Matched{col 30}{res}           2,043{txt}  (merge_d==3)
+{col 5}{hline 41}
+
+{com}. 
+. assert merge_d == 3
+
+. 
+. drop merge_o merge_d
+
+. 
+. erase rpp_orig_help.dta
+
+. 
+. erase rpp_dest_help.dta
+
+. label variable rpp_orig "RPP 2024 (US = 100), origin"
+
+. 
+. label variable rpp_dest "RPP 2024 (US = 100), destination"
+
+. 
+. label variable ln_rpp_orig "ln(rpp_orig)"
+
+. 
+. label variable ln_rpp_dest "ln(rpp_dest)"
+
+. 
+. save gravity_migration_rpp.dta, replace
+{txt}{p 0 4 2}
+file {bf}
+gravity_migration_rpp.dta{rm}
+saved
+{p_end}
+
+{com}. count
+  {res}2,043
+
+{com}. summarize rpp_orig rpp_dest ln_rpp_orig ln_rpp_dest
+
+{txt}    Variable {c |}        Obs        Mean    Std. dev.       Min        Max
+{hline 13}{c +}{hline 57}
+{space 4}rpp_orig {c |}{res}      2,043    96.79162    6.477498     86.937     110.72
+{txt}{space 4}rpp_dest {c |}{res}      2,043    96.66542    6.442442     86.937     110.72
+{txt}{space 1}ln_rpp_orig {c |}{res}      2,043     4.57034    .0665463   4.465184   4.707004
+{txt}{space 1}ln_rpp_dest {c |}{res}      2,043    4.569056    .0662112   4.465184   4.707004
+
+{com}. 
+. correlate ln_rpp_orig ln_median_rent_orig ln_real_income_pc_orig
+{txt}(obs=2,043)
+
+             {c |} ln_rpp~g ln_med~g ln_rea~g
+{hline 13}{c +}{hline 27}
+ ln_rpp_orig {c |}{res}   1.0000
+{txt}ln_median_~g {c |}{res}   0.9277   1.0000
+{txt}ln_real_in~g {c |}{res}   0.3670   0.2729   1.0000
+
+
+{com}. 
+. correlate ln_rpp_dest ln_median_rent_dest ln_real_income_pc_dest
+{txt}(obs=2,043)
+
+             {c |} ln_rpp~t ln_med~t ln_rea~t
+{hline 13}{c +}{hline 27}
+ ln_rpp_dest {c |}{res}   1.0000
+{txt}ln_median_~t {c |}{res}   0.9274   1.0000
+{txt}ln_real_in~t {c |}{res}   0.3665   0.2683   1.0000
+
+
+{com}. global main ln_pop_orig ln_pop_dest ln_dist ln_real_income_pc_orig ln_real_income_pc_dest unemploy_rate_orig unemploy_rate_dest ice_arrest_rate_orig ice_arrest_rate_dest fb_share_centered_orig fb_share_centered_dest ice_x_fb_share_orig ice_x_fb_share_dest
+
+. 
+. global marg7 bach_share_orig ln_median_rent_orig ln_median_rent_dest limited_english_share_dest
+
+. 
+. global regs midwest_orig south_orig west_orig midwest_dest south_dest west_dest
+
+. regress ln_movers_plus1 $main $marg7 $regs
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}     2,043
+{txt}{hline 13}{c +}{hline 34}   F(23, 2019)     = {res}   158.06
+{txt}       Model {c |} {res} 8313.90461        23  361.474114   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 4617.24776     2,019  2.28689835   {txt}R-squared       ={res}    0.6429
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.6389
+{txt}       Total {c |} {res} 12931.1524     2,042  6.33259176   {txt}Root MSE        =   {res} 1.5122
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}           ln_movers_plus1{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 15}ln_pop_orig {c |}{col 28}{res}{space 2} 1.452075{col 40}{space 2} .0550072{col 51}{space 1}   26.40{col 60}{space 3}0.000{col 68}{space 4} 1.344198{col 81}{space 3} 1.559952
+{txt}{space 15}ln_pop_dest {c |}{col 28}{res}{space 2} 1.272637{col 40}{space 2} .0573284{col 51}{space 1}   22.20{col 60}{space 3}0.000{col 68}{space 4} 1.160208{col 81}{space 3} 1.385066
+{txt}{space 19}ln_dist {c |}{col 28}{res}{space 2}-1.544028{col 40}{space 2} .0515967{col 51}{space 1}  -29.92{col 60}{space 3}0.000{col 68}{space 4}-1.645216{col 81}{space 3}-1.442839
+{txt}{space 4}ln_real_income_pc_orig {c |}{col 28}{res}{space 2} 1.622277{col 40}{space 2} .5245744{col 51}{space 1}    3.09{col 60}{space 3}0.002{col 68}{space 4} .5935137{col 81}{space 3} 2.651041
+{txt}{space 4}ln_real_income_pc_dest {c |}{col 28}{res}{space 2} .0017874{col 40}{space 2} .4860624{col 51}{space 1}    0.00{col 60}{space 3}0.997{col 68}{space 4}-.9514489{col 81}{space 3} .9550236
+{txt}{space 8}unemploy_rate_orig {c |}{col 28}{res}{space 2}-.2583701{col 40}{space 2} .0638903{col 51}{space 1}   -4.04{col 60}{space 3}0.000{col 68}{space 4} -.383668{col 81}{space 3}-.1330723
+{txt}{space 8}unemploy_rate_dest {c |}{col 28}{res}{space 2}-.2258277{col 40}{space 2} .0625145{col 51}{space 1}   -3.61{col 60}{space 3}0.000{col 68}{space 4}-.3484273{col 81}{space 3}-.1032281
+{txt}{space 6}ice_arrest_rate_orig {c |}{col 28}{res}{space 2} .0344303{col 40}{space 2} .0290438{col 51}{space 1}    1.19{col 60}{space 3}0.236{col 68}{space 4}-.0225287{col 81}{space 3} .0913893
+{txt}{space 6}ice_arrest_rate_dest {c |}{col 28}{res}{space 2} .0635771{col 40}{space 2} .0306071{col 51}{space 1}    2.08{col 60}{space 3}0.038{col 68}{space 4} .0035524{col 81}{space 3} .1236019
+{txt}{space 4}fb_share_centered_orig {c |}{col 28}{res}{space 2} .0639765{col 40}{space 2} 1.321013{col 51}{space 1}    0.05{col 60}{space 3}0.961{col 68}{space 4}-2.526714{col 81}{space 3} 2.654667
+{txt}{space 4}fb_share_centered_dest {c |}{col 28}{res}{space 2} 4.922876{col 40}{space 2} 4.319772{col 51}{space 1}    1.14{col 60}{space 3}0.255{col 68}{space 4}-3.548801{col 81}{space 3} 13.39455
+{txt}{space 7}ice_x_fb_share_orig {c |}{col 28}{res}{space 2} .7744126{col 40}{space 2} .3448827{col 51}{space 1}    2.25{col 60}{space 3}0.025{col 68}{space 4} .0980496{col 81}{space 3} 1.450776
+{txt}{space 7}ice_x_fb_share_dest {c |}{col 28}{res}{space 2} 1.275056{col 40}{space 2} .3679623{col 51}{space 1}    3.47{col 60}{space 3}0.001{col 68}{space 4} .5534304{col 81}{space 3} 1.996681
+{txt}{space 11}bach_share_orig {c |}{col 28}{res}{space 2}-1.596937{col 40}{space 2} 1.470071{col 51}{space 1}   -1.09{col 60}{space 3}0.277{col 68}{space 4}-4.479951{col 81}{space 3} 1.286077
+{txt}{space 7}ln_median_rent_orig {c |}{col 28}{res}{space 2} .7522192{col 40}{space 2} .5152736{col 51}{space 1}    1.46{col 60}{space 3}0.144{col 68}{space 4}-.2583043{col 81}{space 3} 1.762743
+{txt}{space 7}ln_median_rent_dest {c |}{col 28}{res}{space 2} .4032644{col 40}{space 2} .5128519{col 51}{space 1}    0.79{col 60}{space 3}0.432{col 68}{space 4}-.6025098{col 81}{space 3} 1.409039
+{txt}limited_english_share_dest {c |}{col 28}{res}{space 2}-7.117989{col 40}{space 2} 5.364035{col 51}{space 1}   -1.33{col 60}{space 3}0.185{col 68}{space 4}-17.63761{col 81}{space 3} 3.401633
+{txt}{space 14}midwest_orig {c |}{col 28}{res}{space 2}  .470097{col 40}{space 2} .1333495{col 51}{space 1}    3.53{col 60}{space 3}0.000{col 68}{space 4}   .20858{col 81}{space 3}  .731614
+{txt}{space 16}south_orig {c |}{col 28}{res}{space 2} .2760371{col 40}{space 2} .1348654{col 51}{space 1}    2.05{col 60}{space 3}0.041{col 68}{space 4} .0115472{col 81}{space 3}  .540527
+{txt}{space 17}west_orig {c |}{col 28}{res}{space 2} 1.692086{col 40}{space 2} .1348792{col 51}{space 1}   12.55{col 60}{space 3}0.000{col 68}{space 4} 1.427569{col 81}{space 3} 1.956603
+{txt}{space 14}midwest_dest {c |}{col 28}{res}{space 2} .2698401{col 40}{space 2} .1370247{col 51}{space 1}    1.97{col 60}{space 3}0.049{col 68}{space 4} .0011154{col 81}{space 3} .5385647
+{txt}{space 16}south_dest {c |}{col 28}{res}{space 2} .3678738{col 40}{space 2} .1371817{col 51}{space 1}    2.68{col 60}{space 3}0.007{col 68}{space 4} .0988414{col 81}{space 3} .6369062
+{txt}{space 17}west_dest {c |}{col 28}{res}{space 2} 1.458349{col 40}{space 2} .1281197{col 51}{space 1}   11.38{col 60}{space 3}0.000{col 68}{space 4} 1.207089{col 81}{space 3}  1.70961
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-49.49813{col 40}{space 2} 10.30835{col 51}{space 1}   -4.80{col 60}{space 3}0.000{col 68}{space 4}-69.71424{col 81}{space 3}-29.28203
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. estimates store r7
+
+. assert abs(e(r2_a) - 0.6389) < 0.0005
+
+. 
+. display "Check passed: regression 7 adjusted R-squared = " %6.4f e(r2_a)
+{res}Check passed: regression 7 adjusted R-squared = 0.6389
+
+{com}. 
+. outreg2 using fp_table_rpp, replace word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table_rpp.rtf"'"':fp_table_rpp.rtf}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\FInal Paper RPP test"' :dir}{com} : {txt}{stata `"seeout using "fp_table_rpp.txt""':seeout}
+
+{com}. shellout using `"fp_table_rpp.rtf"'
+
+. assert abs(e(r2_a) - 0.6389) < 0.0005
+
+. 
+. display "Check passed: regression 7 adjusted R-squared = " %6.4f e(r2_a)
+{res}Check passed: regression 7 adjusted R-squared = 0.6389
+
+{com}. 
+. outreg2 using fp_table_rpp, replace word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table_rpp.rtf"'"':fp_table_rpp.rtf}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\FInal Paper RPP test"' :dir}{com} : {txt}{stata `"seeout using "fp_table_rpp.txt""':seeout}
+
+{com}. shellout using `"fp_table_rpp.rtf"'
+
+. regress ln_movers_plus1 $main $marg7 $regs ln_rpp_orig ln_rpp_dest
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}     2,043
+{txt}{hline 13}{c +}{hline 34}   F(25, 2017)     = {res}   147.90
+{txt}       Model {c |} {res} 8366.93057        25  334.677223   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 4564.22181     2,017  2.26287645   {txt}R-squared       ={res}    0.6470
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.6427
+{txt}       Total {c |} {res} 12931.1524     2,042  6.33259176   {txt}Root MSE        =   {res} 1.5043
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}           ln_movers_plus1{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 15}ln_pop_orig {c |}{col 28}{res}{space 2} 1.462652{col 40}{space 2} .0547779{col 51}{space 1}   26.70{col 60}{space 3}0.000{col 68}{space 4} 1.355225{col 81}{space 3} 1.570079
+{txt}{space 15}ln_pop_dest {c |}{col 28}{res}{space 2} 1.291948{col 40}{space 2} .0573919{col 51}{space 1}   22.51{col 60}{space 3}0.000{col 68}{space 4} 1.179395{col 81}{space 3} 1.404502
+{txt}{space 19}ln_dist {c |}{col 28}{res}{space 2}-1.546126{col 40}{space 2} .0513345{col 51}{space 1}  -30.12{col 60}{space 3}0.000{col 68}{space 4}  -1.6468{col 81}{space 3}-1.445452
+{txt}{space 4}ln_real_income_pc_orig {c |}{col 28}{res}{space 2} 1.662068{col 40}{space 2} .5219468{col 51}{space 1}    3.18{col 60}{space 3}0.001{col 68}{space 4} .6384569{col 81}{space 3} 2.685679
+{txt}{space 4}ln_real_income_pc_dest {c |}{col 28}{res}{space 2} .0990563{col 40}{space 2} .4845593{col 51}{space 1}    0.20{col 60}{space 3}0.838{col 68}{space 4}-.8512327{col 81}{space 3} 1.049345
+{txt}{space 8}unemploy_rate_orig {c |}{col 28}{res}{space 2}-.1955551{col 40}{space 2} .0655339{col 51}{space 1}   -2.98{col 60}{space 3}0.003{col 68}{space 4}-.3240764{col 81}{space 3}-.0670339
+{txt}{space 8}unemploy_rate_dest {c |}{col 28}{res}{space 2}-.1923271{col 40}{space 2} .0632177{col 51}{space 1}   -3.04{col 60}{space 3}0.002{col 68}{space 4}-.3163059{col 81}{space 3}-.0683482
+{txt}{space 6}ice_arrest_rate_orig {c |}{col 28}{res}{space 2}-.0065154{col 40}{space 2} .0306697{col 51}{space 1}   -0.21{col 60}{space 3}0.832{col 68}{space 4}-.0666631{col 81}{space 3} .0536322
+{txt}{space 6}ice_arrest_rate_dest {c |}{col 28}{res}{space 2} .0375488{col 40}{space 2} .0317585{col 51}{space 1}    1.18{col 60}{space 3}0.237{col 68}{space 4} -.024734{col 81}{space 3} .0998316
+{txt}{space 4}fb_share_centered_orig {c |}{col 28}{res}{space 2} .0441809{col 40}{space 2} 1.314065{col 51}{space 1}    0.03{col 60}{space 3}0.973{col 68}{space 4}-2.532885{col 81}{space 3} 2.621247
+{txt}{space 4}fb_share_centered_dest {c |}{col 28}{res}{space 2} 7.433455{col 40}{space 2} 4.384944{col 51}{space 1}    1.70{col 60}{space 3}0.090{col 68}{space 4}-1.166037{col 81}{space 3} 16.03295
+{txt}{space 7}ice_x_fb_share_orig {c |}{col 28}{res}{space 2} .3553413{col 40}{space 2} .3593004{col 51}{space 1}    0.99{col 60}{space 3}0.323{col 68}{space 4}-.3492974{col 81}{space 3}  1.05998
+{txt}{space 7}ice_x_fb_share_dest {c |}{col 28}{res}{space 2} 1.042027{col 40}{space 2} .3743712{col 51}{space 1}    2.78{col 60}{space 3}0.005{col 68}{space 4} .3078321{col 81}{space 3} 1.776221
+{txt}{space 11}bach_share_orig {c |}{col 28}{res}{space 2}-.2771525{col 40}{space 2} 1.500954{col 51}{space 1}   -0.18{col 60}{space 3}0.854{col 68}{space 4}-3.220734{col 81}{space 3} 2.666429
+{txt}{space 7}ln_median_rent_orig {c |}{col 28}{res}{space 2} 2.326273{col 40}{space 2} .6489229{col 51}{space 1}    3.58{col 60}{space 3}0.000{col 68}{space 4} 1.053644{col 81}{space 3} 3.598902
+{txt}{space 7}ln_median_rent_dest {c |}{col 28}{res}{space 2} 1.494798{col 40}{space 2} .6421604{col 51}{space 1}    2.33{col 60}{space 3}0.020{col 68}{space 4} .2354308{col 81}{space 3} 2.754165
+{txt}limited_english_share_dest {c |}{col 28}{res}{space 2}-10.74835{col 40}{space 2} 5.485437{col 51}{space 1}   -1.96{col 60}{space 3}0.050{col 68}{space 4}-21.50606{col 81}{space 3}  .009367
+{txt}{space 14}midwest_orig {c |}{col 28}{res}{space 2} .2587517{col 40}{space 2} .1425666{col 51}{space 1}    1.81{col 60}{space 3}0.070{col 68}{space 4}-.0208415{col 81}{space 3}  .538345
+{txt}{space 16}south_orig {c |}{col 28}{res}{space 2} .0055275{col 40}{space 2} .1504353{col 51}{space 1}    0.04{col 60}{space 3}0.971{col 68}{space 4}-.2894973{col 81}{space 3} .3005523
+{txt}{space 17}west_orig {c |}{col 28}{res}{space 2} 1.502553{col 40}{space 2} .1425831{col 51}{space 1}   10.54{col 60}{space 3}0.000{col 68}{space 4} 1.222927{col 81}{space 3} 1.782179
+{txt}{space 14}midwest_dest {c |}{col 28}{res}{space 2} .0862228{col 40}{space 2} .1504583{col 51}{space 1}    0.57{col 60}{space 3}0.567{col 68}{space 4}-.2088471{col 81}{space 3} .3812926
+{txt}{space 16}south_dest {c |}{col 28}{res}{space 2} .1226557{col 40}{space 2} .1620434{col 51}{space 1}    0.76{col 60}{space 3}0.449{col 68}{space 4}-.1951342{col 81}{space 3} .4404457
+{txt}{space 17}west_dest {c |}{col 28}{res}{space 2}  1.31943{col 40}{space 2} .1366363{col 51}{space 1}    9.66{col 60}{space 3}0.000{col 68}{space 4} 1.051467{col 81}{space 3} 1.587393
+{txt}{space 15}ln_rpp_orig {c |}{col 28}{res}{space 2}-8.216311{col 40}{space 2} 2.074071{col 51}{space 1}   -3.96{col 60}{space 3}0.000{col 68}{space 4}-12.28386{col 81}{space 3}-4.148766
+{txt}{space 15}ln_rpp_dest {c |}{col 28}{res}{space 2}-5.853275{col 40}{space 2}  2.06825{col 51}{space 1}   -2.83{col 60}{space 3}0.005{col 68}{space 4}-9.909405{col 81}{space 3}-1.797145
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-6.438598{col 40}{space 2} 13.63886{col 51}{space 1}   -0.47{col 60}{space 3}0.637{col 68}{space 4}-33.18633{col 81}{space 3} 20.30914
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. estimates store r7_rpp
+
+. outreg2 using fp_table_rpp, word 10pct adjr2 addstat(F test, e(F))
+{err}file using "fp_table_rpp.rtf" is read-only; cannot be modified or erased
+The file needs to be closed if being used by another software such as Word.
+{txt}{search r(608), local:r(608);}
+
+{com}. outreg2 using fp_table_rpp, word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table_rpp.rtf"'"':fp_table_rpp.rtf}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\FInal Paper RPP test"' :dir}{com} : {txt}{stata `"seeout using "fp_table_rpp.txt""':seeout}
+
+{com}. estat vif
+
+{txt}    Variable {c |}       VIF       1/VIF  
+{hline 13}{c +}{hline 22}
+fb_share_c~t {c |} {res}    77.03    0.012981
+{txt}limited_en~t {c |} {res}    43.65    0.022907
+{txt}ln_median_~g {c |} {res}    18.74    0.053374
+{txt}ln_median_~t {c |} {res}    18.34    0.054527
+{txt}{space 1}ln_rpp_orig {c |} {res}    17.19    0.058172
+{txt}{space 1}ln_rpp_dest {c |} {res}    16.92    0.059093
+{txt}ice_a~e_dest {c |} {res}     7.19    0.139047
+{txt}fb_share_c~g {c |} {res}     6.93    0.144263
+{txt}ice_a~e_orig {c |} {res}     6.37    0.156901
+{txt}bach_share~g {c |} {res}     6.08    0.164523
+{txt}{space 2}south_dest {c |} {res}     5.31    0.188191
+{txt}{space 2}south_orig {c |} {res}     4.52    0.221228
+{txt}ice_x~e_dest {c |} {res}     4.19    0.238542
+{txt}midwest_dest {c |} {res}     3.85    0.259852
+{txt}ice_x~e_orig {c |} {res}     3.68    0.271717
+{txt}midwest_orig {c |} {res}     3.45    0.289791
+{txt}{space 3}west_orig {c |} {res}     3.30    0.302668
+{txt}{space 3}west_dest {c |} {res}     2.99    0.333948
+{txt}{space 1}ln_pop_dest {c |} {res}     2.87    0.347998
+{txt}{space 1}ln_pop_orig {c |} {res}     2.62    0.382105
+{txt}unemploy_r~g {c |} {res}     2.40    0.416917
+{txt}unemploy_r~t {c |} {res}     2.22    0.451414
+{txt}ln_real_in~g {c |} {res}     2.21    0.452013
+{txt}ln_real_in~t {c |} {res}     1.94    0.516662
+{txt}{space 5}ln_dist {c |} {res}     1.24    0.805207
+{txt}{hline 13}{c +}{hline 22}
+    Mean VIF {c |} {res}    10.61
+
+{com}. regress ln_movers_plus1 $main bach_share_orig limited_english_share_dest $regs ln_rpp_orig ln_rpp_dest
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}     2,043
+{txt}{hline 13}{c +}{hline 34}   F(23, 2019)     = {res}   158.71
+{txt}       Model {c |} {res} 8326.08515        23  362.003702   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 4605.06723     2,019  2.28086539   {txt}R-squared       ={res}    0.6439
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.6398
+{txt}       Total {c |} {res} 12931.1524     2,042  6.33259176   {txt}Root MSE        =   {res} 1.5103
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}           ln_movers_plus1{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 15}ln_pop_orig {c |}{col 28}{res}{space 2} 1.491936{col 40}{space 2} .0544336{col 51}{space 1}   27.41{col 60}{space 3}0.000{col 68}{space 4} 1.385184{col 81}{space 3} 1.598688
+{txt}{space 15}ln_pop_dest {c |}{col 28}{res}{space 2} 1.324497{col 40}{space 2} .0559796{col 51}{space 1}   23.66{col 60}{space 3}0.000{col 68}{space 4} 1.214713{col 81}{space 3} 1.434281
+{txt}{space 19}ln_dist {c |}{col 28}{res}{space 2}-1.539029{col 40}{space 2} .0515057{col 51}{space 1}  -29.88{col 60}{space 3}0.000{col 68}{space 4}-1.640039{col 81}{space 3}-1.438019
+{txt}{space 4}ln_real_income_pc_orig {c |}{col 28}{res}{space 2} 1.292507{col 40}{space 2} .5133058{col 51}{space 1}    2.52{col 60}{space 3}0.012{col 68}{space 4} .2858424{col 81}{space 3} 2.299171
+{txt}{space 4}ln_real_income_pc_dest {c |}{col 28}{res}{space 2}-.1044923{col 40}{space 2} .4791658{col 51}{space 1}   -0.22{col 60}{space 3}0.827{col 68}{space 4}-1.044203{col 81}{space 3} .8352187
+{txt}{space 8}unemploy_rate_orig {c |}{col 28}{res}{space 2}-.2441385{col 40}{space 2} .0643478{col 51}{space 1}   -3.79{col 60}{space 3}0.000{col 68}{space 4}-.3703335{col 81}{space 3}-.1179436
+{txt}{space 8}unemploy_rate_dest {c |}{col 28}{res}{space 2}-.2467864{col 40}{space 2} .0595566{col 51}{space 1}   -4.14{col 60}{space 3}0.000{col 68}{space 4}-.3635852{col 81}{space 3}-.1299876
+{txt}{space 6}ice_arrest_rate_orig {c |}{col 28}{res}{space 2} .0055167{col 40}{space 2} .0305869{col 51}{space 1}    0.18{col 60}{space 3}0.857{col 68}{space 4}-.0544685{col 81}{space 3} .0655018
+{txt}{space 6}ice_arrest_rate_dest {c |}{col 28}{res}{space 2} .0482682{col 40}{space 2} .0314774{col 51}{space 1}    1.53{col 60}{space 3}0.125{col 68}{space 4}-.0134634{col 81}{space 3} .1099998
+{txt}{space 4}fb_share_centered_orig {c |}{col 28}{res}{space 2} 2.299602{col 40}{space 2} 1.158726{col 51}{space 1}    1.98{col 60}{space 3}0.047{col 68}{space 4} .0271787{col 81}{space 3} 4.572025
+{txt}{space 4}fb_share_centered_dest {c |}{col 28}{res}{space 2} 11.93054{col 40}{space 2} 3.923146{col 51}{space 1}    3.04{col 60}{space 3}0.002{col 68}{space 4} 4.236705{col 81}{space 3} 19.62438
+{txt}{space 7}ice_x_fb_share_orig {c |}{col 28}{res}{space 2} .5693545{col 40}{space 2} .3555143{col 51}{space 1}    1.60{col 60}{space 3}0.109{col 68}{space 4}-.1278587{col 81}{space 3} 1.266568
+{txt}{space 7}ice_x_fb_share_dest {c |}{col 28}{res}{space 2} 1.272516{col 40}{space 2} .3618036{col 51}{space 1}    3.52{col 60}{space 3}0.000{col 68}{space 4} .5629683{col 81}{space 3} 1.982063
+{txt}{space 11}bach_share_orig {c |}{col 28}{res}{space 2}   1.7121{col 40}{space 2}  1.39679{col 51}{space 1}    1.23{col 60}{space 3}0.220{col 68}{space 4}-1.027201{col 81}{space 3}   4.4514
+{txt}limited_english_share_dest {c |}{col 28}{res}{space 2}-15.10552{col 40}{space 2} 5.144347{col 51}{space 1}   -2.94{col 60}{space 3}0.003{col 68}{space 4} -25.1943{col 81}{space 3}-5.016737
+{txt}{space 14}midwest_orig {c |}{col 28}{res}{space 2} .2669215{col 40}{space 2} .1430774{col 51}{space 1}    1.87{col 60}{space 3}0.062{col 68}{space 4}-.0136732{col 81}{space 3} .5475162
+{txt}{space 16}south_orig {c |}{col 28}{res}{space 2} .2177162{col 40}{space 2} .1386909{col 51}{space 1}    1.57{col 60}{space 3}0.117{col 68}{space 4} -.054276{col 81}{space 3} .4897084
+{txt}{space 17}west_orig {c |}{col 28}{res}{space 2}  1.80047{col 40}{space 2}  .116058{col 51}{space 1}   15.51{col 60}{space 3}0.000{col 68}{space 4} 1.572864{col 81}{space 3} 2.028075
+{txt}{space 14}midwest_dest {c |}{col 28}{res}{space 2} .0495278{col 40}{space 2} .1501725{col 51}{space 1}    0.33{col 60}{space 3}0.742{col 68}{space 4}-.2449815{col 81}{space 3}  .344037
+{txt}{space 16}south_dest {c |}{col 28}{res}{space 2} .1745351{col 40}{space 2} .1609827{col 51}{space 1}    1.08{col 60}{space 3}0.278{col 68}{space 4}-.1411745{col 81}{space 3} .4902447
+{txt}{space 17}west_dest {c |}{col 28}{res}{space 2} 1.488689{col 40}{space 2}  .115057{col 51}{space 1}   12.94{col 60}{space 3}0.000{col 68}{space 4} 1.263046{col 81}{space 3} 1.714332
+{txt}{space 15}ln_rpp_orig {c |}{col 28}{res}{space 2}-3.683069{col 40}{space 2} 1.644691{col 51}{space 1}   -2.24{col 60}{space 3}0.025{col 68}{space 4}-6.908539{col 81}{space 3}-.4576002
+{txt}{space 15}ln_rpp_dest {c |}{col 28}{res}{space 2}-2.944118{col 40}{space 2} 1.649623{col 51}{space 1}   -1.78{col 60}{space 3}0.074{col 68}{space 4}-6.179259{col 81}{space 3} .2910222
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-7.994338{col 40}{space 2} 13.68797{col 51}{space 1}   -0.58{col 60}{space 3}0.559{col 68}{space 4}-34.83835{col 81}{space 3} 18.84968
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. estimates store r7_rpp_norent
+
+. 
+. outreg2 using fp_table_rpp, word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table_rpp.rtf"'"':fp_table_rpp.rtf}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\FInal Paper RPP test"' :dir}{com} : {txt}{stata `"seeout using "fp_table_rpp.txt""':seeout}
+
+{com}. regress ln_movers_plus1 $main $marg7 $regs ln_rpp_orig ln_rpp_dest, robust
+
+{txt}Linear regression                               Number of obs     = {res}     2,043
+                                                {txt}F(25, 2017)       =  {res}    95.16
+                                                {txt}Prob > F          = {res}    0.0000
+                                                {txt}R-squared         = {res}    0.6470
+                                                {txt}Root MSE          =    {res} 1.5043
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 28}{c |}{col 40}    Robust
+{col 1}           ln_movers_plus1{col 28}{c |} Coefficient{col 40}  std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 15}ln_pop_orig {c |}{col 28}{res}{space 2} 1.462652{col 40}{space 2} .0665414{col 51}{space 1}   21.98{col 60}{space 3}0.000{col 68}{space 4} 1.332155{col 81}{space 3} 1.593149
+{txt}{space 15}ln_pop_dest {c |}{col 28}{res}{space 2} 1.291948{col 40}{space 2} .0670167{col 51}{space 1}   19.28{col 60}{space 3}0.000{col 68}{space 4} 1.160519{col 81}{space 3} 1.423378
+{txt}{space 19}ln_dist {c |}{col 28}{res}{space 2}-1.546126{col 40}{space 2} .0505276{col 51}{space 1}  -30.60{col 60}{space 3}0.000{col 68}{space 4}-1.645218{col 81}{space 3}-1.447034
+{txt}{space 4}ln_real_income_pc_orig {c |}{col 28}{res}{space 2} 1.662068{col 40}{space 2} .6102847{col 51}{space 1}    2.72{col 60}{space 3}0.007{col 68}{space 4} .4652138{col 81}{space 3} 2.858922
+{txt}{space 4}ln_real_income_pc_dest {c |}{col 28}{res}{space 2} .0990563{col 40}{space 2} .5274842{col 51}{space 1}    0.19{col 60}{space 3}0.851{col 68}{space 4}-.9354144{col 81}{space 3} 1.133527
+{txt}{space 8}unemploy_rate_orig {c |}{col 28}{res}{space 2}-.1955551{col 40}{space 2} .0583637{col 51}{space 1}   -3.35{col 60}{space 3}0.001{col 68}{space 4}-.3100146{col 81}{space 3}-.0810956
+{txt}{space 8}unemploy_rate_dest {c |}{col 28}{res}{space 2}-.1923271{col 40}{space 2} .0636343{col 51}{space 1}   -3.02{col 60}{space 3}0.003{col 68}{space 4}-.3171229{col 81}{space 3}-.0675312
+{txt}{space 6}ice_arrest_rate_orig {c |}{col 28}{res}{space 2}-.0065154{col 40}{space 2}  .024553{col 51}{space 1}   -0.27{col 60}{space 3}0.791{col 68}{space 4}-.0546674{col 81}{space 3} .0416365
+{txt}{space 6}ice_arrest_rate_dest {c |}{col 28}{res}{space 2} .0375488{col 40}{space 2} .0275392{col 51}{space 1}    1.36{col 60}{space 3}0.173{col 68}{space 4}-.0164596{col 81}{space 3} .0915571
+{txt}{space 4}fb_share_centered_orig {c |}{col 28}{res}{space 2} .0441809{col 40}{space 2} 1.305259{col 51}{space 1}    0.03{col 60}{space 3}0.973{col 68}{space 4}-2.515617{col 81}{space 3} 2.603978
+{txt}{space 4}fb_share_centered_dest {c |}{col 28}{res}{space 2} 7.433455{col 40}{space 2} 4.812144{col 51}{space 1}    1.54{col 60}{space 3}0.123{col 68}{space 4}-2.003837{col 81}{space 3} 16.87075
+{txt}{space 7}ice_x_fb_share_orig {c |}{col 28}{res}{space 2} .3553413{col 40}{space 2} .2719436{col 51}{space 1}    1.31{col 60}{space 3}0.191{col 68}{space 4}-.1779784{col 81}{space 3}  .888661
+{txt}{space 7}ice_x_fb_share_dest {c |}{col 28}{res}{space 2} 1.042027{col 40}{space 2} .3342167{col 51}{space 1}    3.12{col 60}{space 3}0.002{col 68}{space 4} .3865808{col 81}{space 3} 1.697473
+{txt}{space 11}bach_share_orig {c |}{col 28}{res}{space 2}-.2771525{col 40}{space 2} 1.508093{col 51}{space 1}   -0.18{col 60}{space 3}0.854{col 68}{space 4}-3.234736{col 81}{space 3} 2.680431
+{txt}{space 7}ln_median_rent_orig {c |}{col 28}{res}{space 2} 2.326273{col 40}{space 2} .6920336{col 51}{space 1}    3.36{col 60}{space 3}0.001{col 68}{space 4} .9690976{col 81}{space 3} 3.683448
+{txt}{space 7}ln_median_rent_dest {c |}{col 28}{res}{space 2} 1.494798{col 40}{space 2} .7077111{col 51}{space 1}    2.11{col 60}{space 3}0.035{col 68}{space 4} .1068766{col 81}{space 3} 2.882719
+{txt}limited_english_share_dest {c |}{col 28}{res}{space 2}-10.74835{col 40}{space 2} 6.001372{col 51}{space 1}   -1.79{col 60}{space 3}0.073{col 68}{space 4}-22.51788{col 81}{space 3} 1.021188
+{txt}{space 14}midwest_orig {c |}{col 28}{res}{space 2} .2587517{col 40}{space 2} .1420272{col 51}{space 1}    1.82{col 60}{space 3}0.069{col 68}{space 4}-.0197835{col 81}{space 3}  .537287
+{txt}{space 16}south_orig {c |}{col 28}{res}{space 2} .0055275{col 40}{space 2} .1625371{col 51}{space 1}    0.03{col 60}{space 3}0.973{col 68}{space 4}-.3132306{col 81}{space 3} .3242856
+{txt}{space 17}west_orig {c |}{col 28}{res}{space 2} 1.502553{col 40}{space 2} .1615282{col 51}{space 1}    9.30{col 60}{space 3}0.000{col 68}{space 4} 1.185774{col 81}{space 3} 1.819332
+{txt}{space 14}midwest_dest {c |}{col 28}{res}{space 2} .0862228{col 40}{space 2} .1560646{col 51}{space 1}    0.55{col 60}{space 3}0.581{col 68}{space 4}-.2198419{col 81}{space 3} .3922874
+{txt}{space 16}south_dest {c |}{col 28}{res}{space 2} .1226557{col 40}{space 2} .1753916{col 51}{space 1}    0.70{col 60}{space 3}0.484{col 68}{space 4} -.221312{col 81}{space 3} .4666234
+{txt}{space 17}west_dest {c |}{col 28}{res}{space 2}  1.31943{col 40}{space 2} .1552954{col 51}{space 1}    8.50{col 60}{space 3}0.000{col 68}{space 4} 1.014874{col 81}{space 3} 1.623986
+{txt}{space 15}ln_rpp_orig {c |}{col 28}{res}{space 2}-8.216311{col 40}{space 2} 2.170326{col 51}{space 1}   -3.79{col 60}{space 3}0.000{col 68}{space 4}-12.47263{col 81}{space 3}-3.959995
+{txt}{space 15}ln_rpp_dest {c |}{col 28}{res}{space 2}-5.853275{col 40}{space 2} 2.180229{col 51}{space 1}   -2.68{col 60}{space 3}0.007{col 68}{space 4}-10.12901{col 81}{space 3}-1.577539
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-6.438598{col 40}{space 2} 15.06305{col 51}{space 1}   -0.43{col 60}{space 3}0.669{col 68}{space 4}-35.97935{col 81}{space 3} 23.10216
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. estimates store r7_rpp_rob
+
+. 
+. outreg2 using fp_table_rpp, word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table_rpp.rtf"'"':fp_table_rpp.rtf}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\FInal Paper RPP test"' :dir}{com} : {txt}{stata `"seeout using "fp_table_rpp.txt""':seeout}
+
+{com}. test ln_rpp_orig ln_rpp_dest
+
+{p 0 7}{space 1}{text:( 1)}{space 1} {res}ln_rpp_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 2)}{space 1} ln_rpp_dest = 0{p_end}
+
+{txt}       F(  2,  2017) ={res}   10.89
+{txt}{col 13}Prob > F ={res}    0.0000
+
+{com}. display "one-sided p (robust), H1 destination interaction < 0: " 1-ttail(e(df_r), _b[ice_x_fb_share_dest]/_se[ice_x_fb_share_dest])
+{res}one-sided p (robust), H1 destination interaction < 0: .99907617
+
+{com}. estimates table r7 r7_rpp r7_rpp_norent, keep(ice_arrest_rate_orig ice_arrest_rate_dest ice_x_fb_share_orig ice_x_fb_share_dest ln_real_income_pc_orig ln_real_income_pc_dest ln_median_rent_orig ln_median_rent_dest ln_rpp_orig ln_rpp_dest) b(%9.3f) se(%9.3f) stats(N r2_a)
+{res}
+{txt}{hline 12}{c -}{c TT}{c -}{hline 9}{c -}{c -}{c -}{hline 9}{c -}{c -}{c -}{hline 9}{c -}{c -}
+{ralign 12:Variable} {c |} {center 9:r7} {space 1} {center 9:r7_rpp} {space 1} {center 9:r7_rpp_~t} {space 1}
+{hline 12}{c -}{c +}{c -}{hline 9}{c -}{c -}{c -}{hline 9}{c -}{c -}{c -}{hline 9}{c -}{c -}
+{res}{txt}ice_a~e_orig {c |}{res} {ralign 9:0.034}{txt} {space 1}{res} {ralign 9:-0.007}{txt} {space 1}{res} {ralign 9:0.006}{txt} {space 1}
+{res}{txt}{space 12} {c |}{res} {ralign 9:0.029}{txt} {space 1}{res} {ralign 9:0.031}{txt} {space 1}{res} {ralign 9:0.031}{txt} {space 1}
+{res}{txt}ice_a~e_dest {c |}{res} {ralign 9:0.064}{txt} {space 1}{res} {ralign 9:0.038}{txt} {space 1}{res} {ralign 9:0.048}{txt} {space 1}
+{res}{txt}{space 12} {c |}{res} {ralign 9:0.031}{txt} {space 1}{res} {ralign 9:0.032}{txt} {space 1}{res} {ralign 9:0.031}{txt} {space 1}
+{res}{txt}ice_x~e_orig {c |}{res} {ralign 9:0.774}{txt} {space 1}{res} {ralign 9:0.355}{txt} {space 1}{res} {ralign 9:0.569}{txt} {space 1}
+{res}{txt}{space 12} {c |}{res} {ralign 9:0.345}{txt} {space 1}{res} {ralign 9:0.359}{txt} {space 1}{res} {ralign 9:0.356}{txt} {space 1}
+{res}{txt}ice_x~e_dest {c |}{res} {ralign 9:1.275}{txt} {space 1}{res} {ralign 9:1.042}{txt} {space 1}{res} {ralign 9:1.273}{txt} {space 1}
+{res}{txt}{space 12} {c |}{res} {ralign 9:0.368}{txt} {space 1}{res} {ralign 9:0.374}{txt} {space 1}{res} {ralign 9:0.362}{txt} {space 1}
+{res}{txt}ln_real_in~g {c |}{res} {ralign 9:1.622}{txt} {space 1}{res} {ralign 9:1.662}{txt} {space 1}{res} {ralign 9:1.293}{txt} {space 1}
+{res}{txt}{space 12} {c |}{res} {ralign 9:0.525}{txt} {space 1}{res} {ralign 9:0.522}{txt} {space 1}{res} {ralign 9:0.513}{txt} {space 1}
+{res}{txt}ln_real_in~t {c |}{res} {ralign 9:0.002}{txt} {space 1}{res} {ralign 9:0.099}{txt} {space 1}{res} {ralign 9:-0.104}{txt} {space 1}
+{res}{txt}{space 12} {c |}{res} {ralign 9:0.486}{txt} {space 1}{res} {ralign 9:0.485}{txt} {space 1}{res} {ralign 9:0.479}{txt} {space 1}
+{res}{txt}ln_median_~g {c |}{res} {ralign 9:0.752}{txt} {space 1}{res} {ralign 9:2.326}{txt} {space 1}{res} {ralign 9:}{txt} {space 1}
+{res}{txt}{space 12} {c |}{res} {ralign 9:0.515}{txt} {space 1}{res} {ralign 9:0.649}{txt} {space 1}{res} {ralign 9:}{txt} {space 1}
+{res}{txt}ln_median_~t {c |}{res} {ralign 9:0.403}{txt} {space 1}{res} {ralign 9:1.495}{txt} {space 1}{res} {ralign 9:}{txt} {space 1}
+{res}{txt}{space 12} {c |}{res} {ralign 9:0.513}{txt} {space 1}{res} {ralign 9:0.642}{txt} {space 1}{res} {ralign 9:}{txt} {space 1}
+{res}{txt}{space 1}ln_rpp_orig {c |}{res} {ralign 9:}{txt} {space 1}{res} {ralign 9:-8.216}{txt} {space 1}{res} {ralign 9:-3.683}{txt} {space 1}
+{res}{txt}{space 12} {c |}{res} {ralign 9:}{txt} {space 1}{res} {ralign 9:2.074}{txt} {space 1}{res} {ralign 9:1.645}{txt} {space 1}
+{res}{txt}{space 1}ln_rpp_dest {c |}{res} {ralign 9:}{txt} {space 1}{res} {ralign 9:-5.853}{txt} {space 1}{res} {ralign 9:-2.944}{txt} {space 1}
+{res}{txt}{space 12} {c |}{res} {ralign 9:}{txt} {space 1}{res} {ralign 9:2.068}{txt} {space 1}{res} {ralign 9:1.650}{txt} {space 1}
+{res}{txt}{hline 12}{c -}{c +}{c -}{hline 9}{c -}{c -}{c -}{hline 9}{c -}{c -}{c -}{hline 9}{c -}{c -}
+{ralign 12:N} {c |}{res} {ralign 9:2043}{txt} {space 1}{res} {ralign 9:2043}{txt} {space 1}{res} {ralign 9:2043}{txt} {space 1}
+{res}{txt}{ralign 12:r2_a} {c |}{res} {ralign 9:0.639}{txt} {space 1}{res} {ralign 9:0.643}{txt} {space 1}{res} {ralign 9:0.640}{txt} {space 1}
+{res}{txt}{hline 12}{c -}{c BT}{c -}{hline 9}{c -}{c -}{c -}{hline 9}{c -}{c -}{c -}{hline 9}{c -}{c -}
+{ralign 50:Legend: b/se}
+{res}
+{com}. log close
+      {txt}name:  {res}<unnamed>
+       {txt}log:  {res}C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\FInal Paper RPP test\rpp_log.smcl
+  {txt}log type:  {res}smcl
+ {txt}closed on:  {res} 8 Dec 2026, 14:11:42
+{txt}{.-}
+{smcl}
+{txt}{sf}{ul off}

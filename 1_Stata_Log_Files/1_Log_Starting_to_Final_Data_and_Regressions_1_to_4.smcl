@@ -1,0 +1,1072 @@
+{smcl}
+{com}{sf}{ul off}{txt}{.-}
+      name:  {res}<unnamed>
+       {txt}log:  {res}C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\Data Sets- STATA\ECO 350 new log file with var names easy to follow.smcl
+  {txt}log type:  {res}smcl
+ {txt}opened on:  {res} 3 Dec 2026, 01:43:30
+
+{com}. rename (flow lflow dist ldist) (movers ln_movers_plus1 dist_miles ln_dist)
+{res}
+{com}. 
+. rename (pop_o pop_d lpop_o lpop_d) (pop_orig pop_dest ln_pop_orig ln_pop_dest)
+{res}
+{com}. 
+. rename (inc_o inc_d linc_o linc_d) (real_income_pc_orig real_income_pc_dest ln_real_income_pc_orig ln_real_income_pc_dest)
+{res}
+{com}. 
+. rename (unemp_o unemp_d) (unemploy_rate_orig unemploy_rate_dest)
+{res}
+{com}. 
+. rename (ice_o ice_d icec_o icec_d) (ice_arrest_rate_orig ice_arrest_rate_dest ice_arrest_rate_centered_orig ice_arrest_rate_centered_dest)
+{res}
+{com}. 
+. rename (fbsh_o fbsh_d) (fb_share_centered_orig fb_share_centered_dest)
+{res}
+{com}. 
+. rename (icefb_o icefb_d) (ice_x_fb_share_orig ice_x_fb_share_dest)
+{res}
+{com}. 
+. rename (ba_o ba_d) (bach_share_orig bach_share_dest)
+{res}
+{com}. 
+. rename (rent_o rent_d lrent_o lrent_d) (median_rent_orig median_rent_dest ln_median_rent_orig ln_median_rent_dest)
+{res}
+{com}. 
+. rename (lep_o lep_d) (limited_english_share_orig limited_english_share_dest)
+{res}
+{com}. label var movers "People who moved from origin to destination, 2024"
+
+. 
+. label var ln_movers_plus1 "ln(movers + 1)"
+
+. 
+. label var ln_pop_orig "ln population, origin"
+
+. 
+. label var ln_pop_dest "ln population, destination"
+
+. 
+. label var ln_dist "ln distance (miles)"
+
+. 
+. label var ln_real_income_pc_orig "ln real income per capita, origin"
+
+. 
+. label var ln_real_income_pc_dest "ln real income per capita, destination"
+
+. 
+. label var unemploy_rate_orig "Unemployment rate, origin"
+
+. 
+. label var unemploy_rate_dest "Unemployment rate, destination"
+
+. 
+. label var ice_arrest_rate_orig "ICE arrests per 1,000 foreign-born, origin"
+
+. 
+. label var ice_arrest_rate_dest "ICE arrests per 1,000 foreign-born, destination"
+
+. 
+. label var fb_share_centered_orig "Foreign-born share, centered, origin"
+
+. 
+. label var fb_share_centered_dest "Foreign-born share, centered, destination"
+
+. 
+. label var ice_x_fb_share_orig "ICE x Share, origin"
+
+. 
+. label var ice_x_fb_share_dest "ICE x Share, destination"
+
+. 
+. label var bach_share_orig "Share age 25+ with a bachelor's degree, origin"
+
+. 
+. label var bach_share_dest "Share age 25+ with a bachelor's degree, destination"
+
+. 
+. label var ln_median_rent_orig "ln median gross rent, origin"
+
+. 
+. label var ln_median_rent_dest "ln median gross rent, destination"
+
+. 
+. label var limited_english_share_orig "Share age 5+ limited English, origin"
+
+. 
+. label var limited_english_share_dest "Share age 5+ limited English, destination"
+
+. gen byte midwest_orig = inlist(orig,"Illinois","Indiana","Michigan","Ohio","Wisconsin","Iowa") | inlist(orig,"Kansas","Minnesota","Missouri","Nebraska","North Dakota","South Dakota")
+
+. 
+. gen byte south_orig = inlist(orig,"Delaware","Florida","Georgia","Maryland","North Carolina","South Carolina","Virginia","West Virginia") | inlist(orig,"Alabama","Kentucky","Mississippi","Tennessee","Arkansas","Louisiana","Oklahoma","Texas")
+
+. 
+. gen byte west_orig = inlist(orig,"Arizona","Colorado","Idaho","Montana","Nevada","New Mexico") | inlist(orig,"Utah","Wyoming","California","Oregon","Washington")
+
+. 
+. gen byte midwest_dest = inlist(dest,"Illinois","Indiana","Michigan","Ohio","Wisconsin","Iowa") | inlist(dest,"Kansas","Minnesota","Missouri","Nebraska","North Dakota","South Dakota")
+
+. 
+. gen byte south_dest = inlist(dest,"Delaware","Florida","Georgia","Maryland","North Carolina","South Carolina","Virginia","West Virginia") | inlist(dest,"Alabama","Kentucky","Mississippi","Tennessee","Arkansas","Louisiana","Oklahoma","Texas")
+
+. 
+. gen byte west_dest = inlist(dest,"Arizona","Colorado","Idaho","Montana","Nevada","New Mexico") | inlist(dest,"Utah","Wyoming","California","Oregon","Washington")
+
+. 
+. label var midwest_orig "Midwest, origin"
+
+. 
+. label var south_orig "South, origin"
+
+. 
+. label var west_orig "West, origin"
+
+. 
+. label var midwest_dest "Midwest, destination"
+
+. 
+. label var south_dest "South, destination"
+
+. 
+. label var west_dest "West, destination"
+
+. 
+. tab orig if midwest_orig==0 & south_orig==0 & west_orig==0
+
+  {txt}origin state {c |}
+  (lived there {c |}
+      one year {c |}
+      earlier) {c |}      Freq.     Percent        Cum.
+{hline 15}{c +}{hline 35}
+   Connecticut {c |}{res}         42       11.23       11.23
+{txt}         Maine {c |}{res}         36        9.63       20.86
+{txt} Massachusetts {c |}{res}         43       11.50       32.35
+{txt} New Hampshire {c |}{res}         40       10.70       43.05
+{txt}    New Jersey {c |}{res}         44       11.76       54.81
+{txt}      New York {c |}{res}         46       12.30       67.11
+{txt}  Pennsylvania {c |}{res}         47       12.57       79.68
+{txt}  Rhode Island {c |}{res}         39       10.43       90.11
+{txt}       Vermont {c |}{res}         37        9.89      100.00
+{txt}{hline 15}{c +}{hline 35}
+         Total {c |}{res}        374      100.00
+
+{com}. gen fb_share_orig = fb_share_centered_orig + 0.112
+
+. 
+. gen fb_share_dest = fb_share_centered_dest + 0.112
+
+. 
+. gen ice_x_fb_share_uncentered_orig = ice_arrest_rate_orig*fb_share_orig
+
+. 
+. gen ice_x_fb_share_uncentered_dest = ice_arrest_rate_dest*fb_share_dest
+
+. 
+. label var fb_share_orig "Foreign-born share, not centered, origin"
+
+. 
+. label var fb_share_dest "Foreign-born share, not centered, destination"
+
+. 
+. label var ice_x_fb_share_uncentered_orig "ICE x Share, not centered, origin"
+
+. 
+. label var ice_x_fb_share_uncentered_dest "ICE x Share, not centered, destination"
+
+. save gravity_migration.dta, replace
+{txt}{p 0 4 2}
+(file {bf}
+gravity_migration.dta{rm}
+not found)
+{p_end}
+{p 0 4 2}
+file {bf}
+gravity_migration.dta{rm}
+saved
+{p_end}
+
+{com}. describe
+
+{txt}Contains data from {res}gravity_migration.dta
+{txt} Observations:{res}         2,043                  state to state migration 2024
+{txt}    Variables:{res}            42                  3 Dec 2026 01:46
+{txt}{hline}
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+{hline}
+{p 0 48}{res}{bind:dest           }{txt}{bind: str14   }{bind:%14s      }{space 1}{bind:         }{bind:  }{res}{res}destination state (lived there in 2024){p_end}
+{p 0 48}{bind:orig           }{txt}{bind: str14   }{bind:%14s      }{space 1}{bind:         }{bind:  }{res}{res}origin state (lived there one year earlier){p_end}
+{p 0 48}{bind:movers         }{txt}{bind: long    }{bind:%12.0g    }{space 1}{bind:         }{bind:  }{res}{res}People who moved from origin to destination, 2024{p_end}
+{p 0 48}{bind:ln_movers_plus1}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ln(movers + 1){p_end}
+{p 0 48}{bind:dist_miles     }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}distance in miles, centers of population{p_end}
+{p 0 48}{bind:ln_dist        }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ln distance (miles){p_end}
+{p 0 48}{bind:pop_dest       }{txt}{bind: long    }{bind:%12.0g    }{space 1}{bind:         }{bind:  }{res}{res}population of dest, 2024{p_end}
+{p 0 48}{bind:pop_orig       }{txt}{bind: long    }{bind:%12.0g    }{space 1}{bind:         }{bind:  }{res}{res}population of orig, 2024{p_end}
+{p 0 48}{bind:ln_pop_dest    }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ln population, destination{p_end}
+{p 0 48}{bind:ln_pop_orig    }{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ln population, origin{p_end}
+{p 0 48}{bind:real_income_p~t}{txt}{bind: long    }{bind:%12.0g    }{space 1}{bind:         }{bind:  }{res}{res}destination per capita income, real 2017 dollars{p_end}
+{p 0 48}{bind:real_income_p~g}{txt}{bind: long    }{bind:%12.0g    }{space 1}{bind:         }{bind:  }{res}{res}origin per capita income, real 2017 dollars{p_end}
+{p 0 48}{bind:ln_real_incom~t}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ln real income per capita, destination{p_end}
+{p 0 48}{bind:ln_real_incom~g}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ln real income per capita, origin{p_end}
+{p 0 48}{bind:unemploy_rate~t}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Unemployment rate, destination{p_end}
+{p 0 48}{bind:unemploy_rate~g}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Unemployment rate, origin{p_end}
+{p 0 48}{bind:ice_arre~e_dest}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ICE arrests per 1,000 foreign-born, destination{p_end}
+{p 0 48}{bind:ice_arre~e_orig}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ICE arrests per 1,000 foreign-born, origin{p_end}
+{p 0 48}{bind:ice_arre~d_dest}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ice_d minus its mean (2.89), dest{p_end}
+{p 0 48}{bind:ice_arre~d_orig}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ice_o minus its mean (2.89), orig{p_end}
+{p 0 48}{bind:fb_share_cent~t}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Foreign-born share, centered, destination{p_end}
+{p 0 48}{bind:fb_share_cent~g}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Foreign-born share, centered, origin{p_end}
+{p 0 48}{bind:ice_x_fb~e_dest}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ICE x Share, destination{p_end}
+{p 0 48}{bind:ice_x_fb~e_orig}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ICE x Share, origin{p_end}
+{p 0 48}{bind:bach_share_dest}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Share age 25+ with a bachelor's degree, destination{p_end}
+{p 0 48}{bind:bach_share_orig}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Share age 25+ with a bachelor's degree, origin{p_end}
+{p 0 48}{bind:median_rent_d~t}{txt}{bind: long    }{bind:%12.0g    }{space 1}{bind:         }{bind:  }{res}{res}median gross rent of dest, dollars{p_end}
+{p 0 48}{bind:median_rent_o~g}{txt}{bind: long    }{bind:%12.0g    }{space 1}{bind:         }{bind:  }{res}{res}median gross rent of orig, dollars{p_end}
+{p 0 48}{bind:ln_median_ren~t}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ln median gross rent, destination{p_end}
+{p 0 48}{bind:ln_median_ren~g}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}ln median gross rent, origin{p_end}
+{p 0 48}{bind:limited_engli~t}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Share age 5+ limited English, destination{p_end}
+{p 0 48}{bind:limited_engli~g}{txt}{bind: double  }{bind:%10.0g    }{space 1}{bind:         }{bind:  }{res}{res}Share age 5+ limited English, origin{p_end}
+{p 0 48}{bind:midwest_orig   }{txt}{bind: byte    }{bind:%8.0g     }{space 1}{bind:         }{bind:  }{res}{res}Midwest, origin{p_end}
+{p 0 48}{bind:south_orig     }{txt}{bind: byte    }{bind:%8.0g     }{space 1}{bind:         }{bind:  }{res}{res}South, origin{p_end}
+{p 0 48}{bind:west_orig      }{txt}{bind: byte    }{bind:%8.0g     }{space 1}{bind:         }{bind:  }{res}{res}West, origin{p_end}
+{p 0 48}{bind:midwest_dest   }{txt}{bind: byte    }{bind:%8.0g     }{space 1}{bind:         }{bind:  }{res}{res}Midwest, destination{p_end}
+{p 0 48}{bind:south_dest     }{txt}{bind: byte    }{bind:%8.0g     }{space 1}{bind:         }{bind:  }{res}{res}South, destination{p_end}
+{p 0 48}{bind:west_dest      }{txt}{bind: byte    }{bind:%8.0g     }{space 1}{bind:         }{bind:  }{res}{res}West, destination{p_end}
+{p 0 48}{bind:fb_share_orig  }{txt}{bind: float   }{bind:%9.0g     }{space 1}{bind:         }{bind:  }{res}{res}Foreign-born share, not centered, origin{p_end}
+{p 0 48}{bind:fb_share_dest  }{txt}{bind: float   }{bind:%9.0g     }{space 1}{bind:         }{bind:  }{res}{res}Foreign-born share, not centered, destination{p_end}
+{p 0 48}{bind:ice_x_fb~d_orig}{txt}{bind: float   }{bind:%9.0g     }{space 1}{bind:         }{bind:  }{res}{res}ICE x Share, not centered, origin{p_end}
+{p 0 48}{bind:ice_x_fb~d_dest}{txt}{bind: float   }{bind:%9.0g     }{space 1}{bind:         }{bind:  }{res}{res}ICE x Share, not centered, destination{p_end}
+{txt}{hline}
+Sorted by: 
+
+{com}. 
+. summarize
+
+{txt}    Variable {c |}        Obs        Mean    Std. dev.       Min        Max
+{hline 13}{c +}{hline 57}
+{space 8}dest {c |}{res}          0
+{txt}{space 8}orig {c |}{res}          0
+{txt}{space 6}movers {c |}{res}      2,043    3353.063    6250.094          0      77161
+{txt}ln_movers_~1 {c |}{res}      2,043    6.593344    2.516464          0   11.25366
+{txt}{space 2}dist_miles {c |}{res}      2,043    1019.405    609.5854   36.15847   2656.114
+{txt}{hline 13}{c +}{hline 57}
+{space 5}ln_dist {c |}{res}      2,043    6.709184    .7226687   3.587911   7.884619
+{txt}{space 4}pop_dest {c |}{res}      2,043     7397621     7846266     587618   3.94e+07
+{txt}{space 4}pop_orig {c |}{res}      2,043     7394245     7857309     587618   3.94e+07
+{txt}{space 1}ln_pop_dest {c |}{res}      2,043    15.36374    .9832491   13.28383   17.49007
+{txt}{space 1}ln_pop_orig {c |}{res}      2,043    15.36171    .9831181   13.28383   17.49007
+{txt}{hline 13}{c +}{hline 57}
+real_incom~t {c |}{res}      2,043    58926.72    5803.434      48465      75501
+{txt}real_incom~g {c |}{res}      2,043     58971.6    5753.915      48465      75501
+{txt}ln_real_in~t {c |}{res}      2,043     10.9794    .0955768    10.7886    11.2319
+{txt}ln_real_in~g {c |}{res}      2,043    10.98023    .0948638    10.7886    11.2319
+{txt}unemploy_r~t {c |}{res}      2,043    3.699021    .7837471        1.8        5.6
+{txt}{hline 13}{c +}{hline 57}
+unemploy_r~g {c |}{res}      2,043    3.698189    .7867049        1.8        5.6
+{txt}ice_a~e_dest {c |}{res}      2,043    2.866044    2.811008   .2483388   15.65199
+{txt}ice_a~e_orig {c |}{res}      2,043    2.792727    2.740182   .2483388   15.65199
+{txt}ice_a~d_dest {c |}{res}      2,043   -.0267375    2.811008  -2.644443    12.7592
+{txt}ice_a~d_orig {c |}{res}      2,043   -.1000542    2.740182  -2.644443    12.7592
+{txt}{hline 13}{c +}{hline 57}
+fb_share_c~t {c |}{res}      2,043    .0017663    .0666315  -.0864776   .1785696
+{txt}fb_share_c~g {c |}{res}      2,043    .0028828    .0666972  -.0864776   .1785696
+{txt}ice_x~e_dest {c |}{res}      2,043   -.0842957    .1820612  -1.023436   .1595539
+{txt}ice_x~e_orig {c |}{res}      2,043   -.0813322    .1777406  -1.023436   .1595539
+{txt}bach_share~t {c |}{res}      2,043    .3583911    .0547848       .244       .483
+{txt}{hline 13}{c +}{hline 57}
+bach_share~g {c |}{res}      2,043    .3594968    .0546792       .244       .483
+{txt}median_ren~t {c |}{res}      2,043    1350.711    305.0782        883       2104
+{txt}median_ren~g {c |}{res}      2,043    1357.053    305.2119        883       2104
+{txt}ln_median_~t {c |}{res}      2,043    7.183514    .2220006   6.783325   7.651596
+{txt}ln_median_~g {c |}{res}      2,043    7.188262    .2220468   6.783325   7.651596
+{txt}{hline 13}{c +}{hline 57}
+limited_en~t {c |}{res}      2,043    .0609545    .0400966   .0083912   .1791067
+{txt}limited_en~g {c |}{res}      2,043    .0617052    .0401795   .0083912   .1791067
+{txt}midwest_orig {c |}{res}      2,043    .2511013    .4337529          0          1
+{txt}{space 2}south_orig {c |}{res}      2,043    .3303965     .470471          0          1
+{txt}{space 3}west_orig {c |}{res}      2,043    .2354381    .4243762          0          1
+{txt}{hline 13}{c +}{hline 57}
+midwest_dest {c |}{res}      2,043    .2515908    .4340335          0          1
+{txt}{space 2}south_dest {c |}{res}      2,043     .339207    .4735561          0          1
+{txt}{space 3}west_dest {c |}{res}      2,043    .2310328    .4215965          0          1
+{txt}fb_share_o~g {c |}{res}      2,043    .1148828    .0666972   .0255224   .2905696
+{txt}fb_share_d~t {c |}{res}      2,043    .1137663    .0666315   .0255224   .2905696
+{txt}{hline 13}{c +}{hline 57}
+ice_x~d_orig {c |}{res}      2,043    .2397926    .1717297    .024815   .9401529
+{txt}ice_x~d_dest {c |}{res}      2,043    .2418108    .1722431    .024815   .9401529
+
+{com}. 
+. correlate ln_pop_orig ln_pop_dest ln_dist ln_real_income_pc_orig ln_real_income_pc_dest unemploy_rate_orig unemploy_rate_dest ice_arrest_rate_orig ice_arrest_rate_dest fb_share_centered_orig fb_share_centered_dest ice_x_fb_share_orig ice_x_fb_share_dest bach_share_orig bach_share_dest ln_median_rent_orig ln_median_rent_dest limited_english_share_orig limited_english_share_dest
+{txt}(obs=2,043)
+
+             {c |} ln_pop~g ln_pop~t  ln_dist ln_rea~g ln_rea~t unempl~g unempl~t ice_ar.. ice_ar.. f~d_orig f~d_dest ice_x_.. ice_x_.. bach_s~g bach_s~t ln_med~g ln_med~t limite~g limite~t
+{hline 13}{c +}{hline 171}
+ ln_pop_orig {c |}{res}   1.0000
+ {txt}ln_pop_dest {c |}{res}  -0.0336   1.0000
+     {txt}ln_dist {c |}{res}   0.0054   0.0041   1.0000
+{txt}ln_real_in~g {c |}{res}  -0.0665  -0.0296   0.0141   1.0000
+{txt}ln_real_in~t {c |}{res}  -0.0085  -0.0785   0.0013  -0.0058   1.0000
+{txt}unemploy_r~g {c |}{res}   0.4907  -0.0063   0.0685  -0.2347   0.0046   1.0000
+{txt}unemploy_r~t {c |}{res}  -0.0130   0.4897   0.0653  -0.0107  -0.2298  -0.0197   1.0000
+{txt}ice_a~e_orig {c |}{res}  -0.1412   0.0323  -0.0689  -0.3358  -0.0199  -0.1159   0.0194   1.0000
+{txt}ice_a~e_dest {c |}{res}   0.0183  -0.1535  -0.0527  -0.0124  -0.3366   0.0115  -0.1108  -0.0013   1.0000
+{txt}fb_share_c~g {c |}{res}   0.5987  -0.0427   0.1098   0.2900   0.0000   0.4647  -0.0254  -0.4437  -0.0009   1.0000
+{txt}fb_share_c~t {c |}{res}  -0.0292   0.6014   0.1025   0.0011   0.2933  -0.0125   0.4514   0.0059  -0.4500  -0.0263   1.0000
+{txt}ice_x~e_orig {c |}{res}  -0.1099  -0.0124   0.0026   0.0583   0.0249  -0.2073  -0.0091  -0.6376   0.0026  -0.1664   0.0044   1.0000
+{txt}ice_x~e_dest {c |}{res}  -0.0047  -0.0914  -0.0045   0.0061   0.0668  -0.0028  -0.1931   0.0018  -0.6559   0.0140  -0.1417  -0.0147   1.0000
+{txt}bach_share~g {c |}{res}   0.1573  -0.0337   0.0294   0.5901   0.0004  -0.1085  -0.0134  -0.6113  -0.0082   0.5010  -0.0069   0.2238   0.0083   1.0000
+{txt}bach_share~t {c |}{res}  -0.0165   0.1589   0.0188   0.0071   0.5831   0.0011  -0.1202  -0.0054  -0.6186  -0.0020   0.5049   0.0052   0.2402  -0.0032   1.0000
+{txt}ln_median_~g {c |}{res}   0.4583  -0.0392   0.1631   0.2729   0.0017   0.3073  -0.0244  -0.5229  -0.0012   0.8249  -0.0222  -0.0009   0.0105   0.7104  -0.0036   1.0000
+{txt}ln_median_~t {c |}{res}  -0.0253   0.4644   0.1537   0.0044   0.2683  -0.0056   0.2994   0.0050  -0.5294  -0.0163   0.8328   0.0001   0.0165  -0.0096   0.7098  -0.0210   1.0000
+{txt}limited_en~g {c |}{res}   0.6015  -0.0406   0.1172   0.2163  -0.0004   0.5099  -0.0254  -0.3731  -0.0009   0.9678  -0.0270  -0.1791   0.0146   0.3726  -0.0018   0.7240  -0.0149   1.0000
+{txt}limited_en~t {c |}{res}  -0.0255   0.6083   0.1095   0.0026   0.2255  -0.0124   0.4974   0.0047  -0.3780  -0.0259   0.9688   0.0045  -0.1571  -0.0047   0.3779  -0.0200   0.7350  -0.0276   1.0000
+
+
+{com}. outreg2 using fp_sumstat.doc, replace sum(log) keep(ln_movers_plus1 ln_dist ln_pop_orig ln_pop_dest ln_real_income_pc_orig ln_real_income_pc_dest unemploy_rate_orig unemploy_rate_dest ice_arrest_rate_orig ice_arrest_rate_dest fb_share_centered_orig fb_share_centered_dest ice_x_fb_share_orig ice_x_fb_share_dest bach_share_orig bach_share_dest ln_median_rent_orig ln_median_rent_dest limited_english_share_orig limited_english_share_dest) eqkeep(N mean sd min max)
+
+{txt}    Variable {c |}        Obs        Mean    Std. dev.       Min        Max
+{hline 13}{c +}{hline 57}
+{space 6}movers {c |}{res}      2,043    3353.063    6250.094          0      77161
+{txt}ln_movers_~1 {c |}{res}      2,043    6.593344    2.516464          0   11.25366
+{txt}{space 2}dist_miles {c |}{res}      2,043    1019.405    609.5854   36.15847   2656.114
+{txt}{space 5}ln_dist {c |}{res}      2,043    6.709184    .7226687   3.587911   7.884619
+{txt}{space 4}pop_dest {c |}{res}      2,043     7397621     7846266     587618   3.94e+07
+{txt}{hline 13}{c +}{hline 57}
+{space 4}pop_orig {c |}{res}      2,043     7394245     7857309     587618   3.94e+07
+{txt}{space 1}ln_pop_dest {c |}{res}      2,043    15.36374    .9832491   13.28383   17.49007
+{txt}{space 1}ln_pop_orig {c |}{res}      2,043    15.36171    .9831181   13.28383   17.49007
+{txt}real_incom~t {c |}{res}      2,043    58926.72    5803.434      48465      75501
+{txt}real_incom~g {c |}{res}      2,043     58971.6    5753.915      48465      75501
+{txt}{hline 13}{c +}{hline 57}
+ln_real_in~t {c |}{res}      2,043     10.9794    .0955768    10.7886    11.2319
+{txt}ln_real_in~g {c |}{res}      2,043    10.98023    .0948638    10.7886    11.2319
+{txt}unemploy_r~t {c |}{res}      2,043    3.699021    .7837471        1.8        5.6
+{txt}unemploy_r~g {c |}{res}      2,043    3.698189    .7867049        1.8        5.6
+{txt}ice_a~e_dest {c |}{res}      2,043    2.866044    2.811008   .2483388   15.65199
+{txt}{hline 13}{c +}{hline 57}
+ice_a~e_orig {c |}{res}      2,043    2.792727    2.740182   .2483388   15.65199
+{txt}ice_a~d_dest {c |}{res}      2,043   -.0267375    2.811008  -2.644443    12.7592
+{txt}ice_a~d_orig {c |}{res}      2,043   -.1000542    2.740182  -2.644443    12.7592
+{txt}fb_share_c~t {c |}{res}      2,043    .0017663    .0666315  -.0864776   .1785696
+{txt}fb_share_c~g {c |}{res}      2,043    .0028828    .0666972  -.0864776   .1785696
+{txt}{hline 13}{c +}{hline 57}
+ice_x~e_dest {c |}{res}      2,043   -.0842957    .1820612  -1.023436   .1595539
+{txt}ice_x~e_orig {c |}{res}      2,043   -.0813322    .1777406  -1.023436   .1595539
+{txt}bach_share~t {c |}{res}      2,043    .3583911    .0547848       .244       .483
+{txt}bach_share~g {c |}{res}      2,043    .3594968    .0546792       .244       .483
+{txt}median_ren~t {c |}{res}      2,043    1350.711    305.0782        883       2104
+{txt}{hline 13}{c +}{hline 57}
+median_ren~g {c |}{res}      2,043    1357.053    305.2119        883       2104
+{txt}ln_median_~t {c |}{res}      2,043    7.183514    .2220006   6.783325   7.651596
+{txt}ln_median_~g {c |}{res}      2,043    7.188262    .2220468   6.783325   7.651596
+{txt}limited_en~t {c |}{res}      2,043    .0609545    .0400966   .0083912   .1791067
+{txt}limited_en~g {c |}{res}      2,043    .0617052    .0401795   .0083912   .1791067
+{txt}{hline 13}{c +}{hline 57}
+midwest_orig {c |}{res}      2,043    .2511013    .4337529          0          1
+{txt}{space 2}south_orig {c |}{res}      2,043    .3303965     .470471          0          1
+{txt}{space 3}west_orig {c |}{res}      2,043    .2354381    .4243762          0          1
+{txt}midwest_dest {c |}{res}      2,043    .2515908    .4340335          0          1
+{txt}{space 2}south_dest {c |}{res}      2,043     .339207    .4735561          0          1
+{txt}{hline 13}{c +}{hline 57}
+{space 3}west_dest {c |}{res}      2,043    .2310328    .4215965          0          1
+{txt}fb_share_o~g {c |}{res}      2,043    .1148828    .0666972   .0255224   .2905696
+{txt}fb_share_d~t {c |}{res}      2,043    .1137663    .0666315   .0255224   .2905696
+{txt}ice_x~d_orig {c |}{res}      2,043    .2397926    .1717297    .024815   .9401529
+{txt}ice_x~d_dest {c |}{res}      2,043    .2418108    .1722431    .024815   .9401529
+
+Following variable is string, not included:  
+dest  orig  
+{txt}{stata `"shellout using `"fp_sumstat.doc"'"':fp_sumstat.doc}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics"' :dir}{com} : {txt}{stata `"seeout using "fp_sumstat.txt""':seeout}
+
+{com}. shellout using `"fp_sumstat.doc"'
+
+. dtable ln_movers_plus1 ln_dist ln_pop_dest ln_real_income_pc_dest unemploy_rate_dest ice_arrest_rate_dest fb_share_centered_dest ice_x_fb_share_dest bach_share_dest ln_median_rent_dest limited_english_share_dest, continuous(ln_movers_plus1 ln_dist ln_pop_dest ln_real_income_pc_dest unemploy_rate_dest ice_arrest_rate_dest fb_share_centered_dest ice_x_fb_share_dest bach_share_dest ln_median_rent_dest limited_english_share_dest, statistics(mean sd min max)) title(Descriptive Statistics, 2,043 State Pairs) nformat(%9.3f mean sd min max) note(Mean (Standard Deviation) Min Max) export(fp_dtable.docx, replace)
+{res}
+{smcl}
+{reset}{...}
+{p}Descriptive Statistics, 2,043 State Pairs{p_end}
+{hline 51}{c -}{hline 28}
+{space 51} {space 11}Summary{space 10}
+{hline 51}{c -}{hline 28}
+N{space 50} {space 23}{result:2,043}
+ln(movers + 1){space 37} {space 2}{result:6.593 (2.516) 0.000 11.254}
+ln distance (miles){space 32} {space 3}{result:6.709 (0.723) 3.588 7.885}
+ln population, destination{space 25} {result:15.364 (0.983) 13.284 17.490}
+ln real income per capita, destination{space 13} {result:10.979 (0.096) 10.789 11.232}
+Unemployment rate, destination{space 21} {space 3}{result:3.699 (0.784) 1.800 5.600}
+ICE arrests per 1,000 foreign-born, destination{space 4} {space 2}{result:2.866 (2.811) 0.248 15.652}
+Foreign-born share, centered, destination{space 10} {space 2}{result:0.002 (0.067) -0.086 0.179}
+ICE x Share, destination{space 27} {space 1}{result:-0.084 (0.182) -1.023 0.160}
+Share age 25+ with a bachelor's degree, destination {space 3}{result:0.358 (0.055) 0.244 0.483}
+ln median gross rent, destination{space 18} {space 3}{result:7.184 (0.222) 6.783 7.652}
+Share age 5+ limited English, destination{space 10} {space 3}{result:0.061 (0.040) 0.008 0.179}
+{hline 51}{c -}{hline 28}
+{p 0 0 0 80}Mean (Standard Deviation) Min Max{p_end}
+{res}{txt}{p 0 1 2}
+(collection {res:DTable} exported to file {browse "C:/Users/irumvaa/OneDrive - Berea College/Pictures/Fall 2026/Econometrics/fp_dtable.docx":fp_dtable.docx})
+{p_end}
+
+{com}. global main ln_pop_orig ln_pop_dest ln_dist ln_real_income_pc_orig ln_real_income_pc_dest unemploy_rate_orig unemploy_rate_dest ice_arrest_rate_orig ice_arrest_rate_dest fb_share_centered_orig fb_share_centered_dest ice_x_fb_share_orig ice_x_fb_share_dest
+
+. 
+. global marg bach_share_orig bach_share_dest ln_median_rent_orig ln_median_rent_dest limited_english_share_orig limited_english_share_dest
+
+. 
+. global regs midwest_orig south_orig west_orig midwest_dest south_dest west_dest
+
+. regress ln_movers_plus1 $main
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}     2,043
+{txt}{hline 13}{c +}{hline 34}   F(13, 2029)     = {res}   196.74
+{txt}       Model {c |} {res} 7210.81534        13  554.678103   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 5720.33703     2,029  2.81928883   {txt}R-squared       ={res}    0.5576
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.5548
+{txt}       Total {c |} {res} 12931.1524     2,042  6.33259176   {txt}Root MSE        =   {res} 1.6791
+
+{txt}{hline 23}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}       ln_movers_plus1{col 24}{c |} Coefficient{col 36}  Std. err.{col 48}      t{col 56}   P>|t|{col 64}     [95% con{col 77}f. interval]
+{hline 23}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 11}ln_pop_orig {c |}{col 24}{res}{space 2}   1.2918{col 36}{space 2} .0525162{col 47}{space 1}   24.60{col 56}{space 3}0.000{col 64}{space 4} 1.188809{col 77}{space 3} 1.394791
+{txt}{space 11}ln_pop_dest {c |}{col 24}{res}{space 2} 1.130286{col 36}{space 2} .0529973{col 47}{space 1}   21.33{col 56}{space 3}0.000{col 64}{space 4} 1.026352{col 77}{space 3} 1.234221
+{txt}{space 15}ln_dist {c |}{col 24}{res}{space 2}-1.109819{col 36}{space 2} .0525373{col 47}{space 1}  -21.12{col 56}{space 3}0.000{col 64}{space 4}-1.212852{col 77}{space 3}-1.006786
+{txt}ln_real_income_pc_orig {c |}{col 24}{res}{space 2} 1.256118{col 36}{space 2} .4809847{col 47}{space 1}    2.61{col 56}{space 3}0.009{col 64}{space 4} .3128422{col 77}{space 3} 2.199393
+{txt}ln_real_income_pc_dest {c |}{col 24}{res}{space 2}-.2324163{col 36}{space 2} .4766913{col 47}{space 1}   -0.49{col 56}{space 3}0.626{col 64}{space 4}-1.167272{col 77}{space 3} .7024391
+{txt}{space 4}unemploy_rate_orig {c |}{col 24}{res}{space 2} .0434283{col 36}{space 2} .0619415{col 47}{space 1}    0.70{col 56}{space 3}0.483{col 64}{space 4}-.0780473{col 77}{space 3}  .164904
+{txt}{space 4}unemploy_rate_dest {c |}{col 24}{res}{space 2}-.0344794{col 36}{space 2} .0611989{col 47}{space 1}   -0.56{col 56}{space 3}0.573{col 64}{space 4}-.1544987{col 77}{space 3} .0855398
+{txt}{space 2}ice_arrest_rate_orig {c |}{col 24}{res}{space 2} .0147472{col 36}{space 2} .0274796{col 47}{space 1}    0.54{col 56}{space 3}0.592{col 64}{space 4}-.0391441{col 77}{space 3} .0686385
+{txt}{space 2}ice_arrest_rate_dest {c |}{col 24}{res}{space 2} .0467821{col 36}{space 2} .0273474{col 47}{space 1}    1.71{col 56}{space 3}0.087{col 64}{space 4}-.0068499{col 77}{space 3}  .100414
+{txt}fb_share_centered_orig {c |}{col 24}{res}{space 2} 1.080673{col 36}{space 2} 1.056084{col 47}{space 1}    1.02{col 56}{space 3}0.306{col 64}{space 4}-.9904497{col 77}{space 3} 3.151796
+{txt}fb_share_centered_dest {c |}{col 24}{res}{space 2} 2.050148{col 36}{space 2} 1.060723{col 47}{space 1}    1.93{col 56}{space 3}0.053{col 64}{space 4}-.0300714{col 77}{space 3} 4.130367
+{txt}{space 3}ice_x_fb_share_orig {c |}{col 24}{res}{space 2} .8403736{col 36}{space 2} .3768092{col 47}{space 1}    2.23{col 56}{space 3}0.026{col 64}{space 4} .1014003{col 77}{space 3} 1.579347
+{txt}{space 3}ice_x_fb_share_dest {c |}{col 24}{res}{space 2} 1.202327{col 36}{space 2} .3734978{col 47}{space 1}    3.22{col 56}{space 3}0.001{col 64}{space 4} .4698477{col 77}{space 3} 1.934806
+{txt}{space 17}_cons {c |}{col 24}{res}{space 2}-34.45641{col 36}{space 2} 7.974366{col 47}{space 1}   -4.32{col 56}{space 3}0.000{col 64}{space 4}-50.09521{col 77}{space 3}-18.81761
+{txt}{hline 23}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. outreg2 using fp_table, replace word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table.rtf"'"':fp_table.rtf}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics"' :dir}{com} : {txt}{stata `"seeout using "fp_table.txt""':seeout}
+
+{com}. shellout using `"fp_table.rtf"'
+
+. regress ln_movers_plus1 $main $marg
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}     2,043
+{txt}{hline 13}{c +}{hline 34}   F(19, 2023)     = {res}   157.76
+{txt}       Model {c |} {res} 7720.59247        19  406.346972   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  5210.5599     2,023  2.57565986   {txt}R-squared       ={res}    0.5971
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.5933
+{txt}       Total {c |} {res} 12931.1524     2,042  6.33259176   {txt}Root MSE        =   {res} 1.6049
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}           ln_movers_plus1{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 15}ln_pop_orig {c |}{col 28}{res}{space 2} 1.331555{col 40}{space 2} .0505812{col 51}{space 1}   26.33{col 60}{space 3}0.000{col 68}{space 4} 1.232358{col 81}{space 3} 1.430751
+{txt}{space 15}ln_pop_dest {c |}{col 28}{res}{space 2} 1.150114{col 40}{space 2} .0510531{col 51}{space 1}   22.53{col 60}{space 3}0.000{col 68}{space 4} 1.049992{col 81}{space 3} 1.250236
+{txt}{space 19}ln_dist {c |}{col 28}{res}{space 2}  -1.3387{col 40}{space 2} .0529565{col 51}{space 1}  -25.28{col 60}{space 3}0.000{col 68}{space 4}-1.442554{col 81}{space 3}-1.234845
+{txt}{space 4}ln_real_income_pc_orig {c |}{col 28}{res}{space 2} 3.396271{col 40}{space 2} .5338419{col 51}{space 1}    6.36{col 60}{space 3}0.000{col 68}{space 4} 2.349334{col 81}{space 3} 4.443208
+{txt}{space 4}ln_real_income_pc_dest {c |}{col 28}{res}{space 2} 1.422521{col 40}{space 2}  .528947{col 51}{space 1}    2.69{col 60}{space 3}0.007{col 68}{space 4} .3851835{col 81}{space 3} 2.459859
+{txt}{space 8}unemploy_rate_orig {c |}{col 28}{res}{space 2}-.0726275{col 40}{space 2} .0635637{col 51}{space 1}   -1.14{col 60}{space 3}0.253{col 68}{space 4}-.1972846{col 81}{space 3} .0520297
+{txt}{space 8}unemploy_rate_dest {c |}{col 28}{res}{space 2}-.0728926{col 40}{space 2} .0633607{col 51}{space 1}   -1.15{col 60}{space 3}0.250{col 68}{space 4}-.1971517{col 81}{space 3} .0513664
+{txt}{space 6}ice_arrest_rate_orig {c |}{col 28}{res}{space 2} -.035723{col 40}{space 2} .0288357{col 51}{space 1}   -1.24{col 60}{space 3}0.216{col 68}{space 4}-.0922737{col 81}{space 3} .0208277
+{txt}{space 6}ice_arrest_rate_dest {c |}{col 28}{res}{space 2} .0370494{col 40}{space 2} .0289256{col 51}{space 1}    1.28{col 60}{space 3}0.200{col 68}{space 4}-.0196777{col 81}{space 3} .0937765
+{txt}{space 4}fb_share_centered_orig {c |}{col 28}{res}{space 2}-25.35171{col 40}{space 2} 3.520878{col 51}{space 1}   -7.20{col 60}{space 3}0.000{col 68}{space 4}-32.25664{col 81}{space 3}-18.44679
+{txt}{space 4}fb_share_centered_dest {c |}{col 28}{res}{space 2}-14.12083{col 40}{space 2} 3.585511{col 51}{space 1}   -3.94{col 60}{space 3}0.000{col 68}{space 4} -21.1525{col 81}{space 3}-7.089147
+{txt}{space 7}ice_x_fb_share_orig {c |}{col 28}{res}{space 2} .1771418{col 40}{space 2}  .374536{col 51}{space 1}    0.47{col 60}{space 3}0.636{col 68}{space 4}-.5573747{col 81}{space 3} .9116582
+{txt}{space 7}ice_x_fb_share_dest {c |}{col 28}{res}{space 2} .9550003{col 40}{space 2} .3725345{col 51}{space 1}    2.56{col 60}{space 3}0.010{col 68}{space 4}  .224409{col 81}{space 3} 1.685592
+{txt}{space 11}bach_share_orig {c |}{col 28}{res}{space 2}  -8.0292{col 40}{space 2} 1.389643{col 51}{space 1}   -5.78{col 60}{space 3}0.000{col 68}{space 4}-10.75448{col 81}{space 3}-5.303919
+{txt}{space 11}bach_share_dest {c |}{col 28}{res}{space 2}-6.294081{col 40}{space 2} 1.401292{col 51}{space 1}   -4.49{col 60}{space 3}0.000{col 68}{space 4}-9.042206{col 81}{space 3}-3.545955
+{txt}{space 7}ln_median_rent_orig {c |}{col 28}{res}{space 2} 4.625787{col 40}{space 2} .4278208{col 51}{space 1}   10.81{col 60}{space 3}0.000{col 68}{space 4} 3.786772{col 81}{space 3} 5.464803
+{txt}{space 7}ln_median_rent_dest {c |}{col 28}{res}{space 2} 4.070454{col 40}{space 2} .4368017{col 51}{space 1}    9.32{col 60}{space 3}0.000{col 68}{space 4} 3.213825{col 81}{space 3} 4.927082
+{txt}limited_english_share_orig {c |}{col 28}{res}{space 2} 26.52726{col 40}{space 2} 4.530561{col 51}{space 1}    5.86{col 60}{space 3}0.000{col 68}{space 4} 17.64221{col 81}{space 3} 35.41231
+{txt}limited_english_share_dest {c |}{col 28}{res}{space 2} 11.73996{col 40}{space 2} 4.622059{col 51}{space 1}    2.54{col 60}{space 3}0.011{col 68}{space 4} 2.675465{col 81}{space 3} 20.80445
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-134.4374{col 40}{space 2} 10.80648{col 51}{space 1}  -12.44{col 60}{space 3}0.000{col 68}{space 4}-155.6304{col 81}{space 3}-113.2444
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. outreg2 using fp_table, word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table.rtf"'"':fp_table.rtf}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics"' :dir}{com} : {txt}{stata `"seeout using "fp_table.txt""':seeout}
+
+{com}. shellout using `"fp_table.rtf"'
+
+. test bach_share_orig bach_share_dest ln_median_rent_orig ln_median_rent_dest limited_english_share_orig limited_english_share_dest
+
+{p 0 7}{space 1}{text:( 1)}{space 1} {res}bach_share_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 2)}{space 1} bach_share_dest = 0{p_end}
+{p 0 7}{space 1}{text:( 3)}{space 1} ln_median_rent_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 4)}{space 1} ln_median_rent_dest = 0{p_end}
+{p 0 7}{space 1}{text:( 5)}{space 1} limited_english_share_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 6)}{space 1} limited_english_share_dest = 0{p_end}
+
+{txt}       F(  6,  2023) ={res}   32.99
+{txt}{col 13}Prob > F ={res}    0.0000
+
+{com}. 
+. test bach_share_orig bach_share_dest
+
+{p 0 7}{space 1}{text:( 1)}{space 1} {res}bach_share_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 2)}{space 1} bach_share_dest = 0{p_end}
+
+{txt}       F(  2,  2023) ={res}   25.84
+{txt}{col 13}Prob > F ={res}    0.0000
+
+{com}. 
+. test ln_median_rent_orig ln_median_rent_dest
+
+{p 0 7}{space 1}{text:( 1)}{space 1} {res}ln_median_rent_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 2)}{space 1} ln_median_rent_dest = 0{p_end}
+
+{txt}       F(  2,  2023) ={res}   95.35
+{txt}{col 13}Prob > F ={res}    0.0000
+
+{com}. 
+. test limited_english_share_orig limited_english_share_dest
+
+{p 0 7}{space 1}{text:( 1)}{space 1} {res}limited_english_share_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 2)}{space 1} limited_english_share_dest = 0{p_end}
+
+{txt}       F(  2,  2023) ={res}   20.08
+{txt}{col 13}Prob > F ={res}    0.0000
+
+{com}. 
+. test ice_x_fb_share_dest
+
+{p 0 7}{space 1}{text:( 1)}{space 1} {res}ice_x_fb_share_dest = 0{p_end}
+
+{txt}       F(  1,  2023) ={res}    6.57
+{txt}{col 13}Prob > F ={res}    0.0104
+
+{com}. 
+. test ice_arrest_rate_orig ice_x_fb_share_orig
+
+{p 0 7}{space 1}{text:( 1)}{space 1} {res}ice_arrest_rate_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 2)}{space 1} ice_x_fb_share_orig = 0{p_end}
+
+{txt}       F(  2,  2023) ={res}    3.87
+{txt}{col 13}Prob > F ={res}    0.0210
+
+{com}. regress ln_movers_plus1 ln_pop_orig ln_pop_dest ln_dist ln_real_income_pc_orig ln_real_income_pc_dest unemploy_rate_orig unemploy_rate_dest ice_arrest_rate_orig ice_arrest_rate_dest fb_share_centered_orig fb_share_centered_dest ice_x_fb_share_dest $marg
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}     2,043
+{txt}{hline 13}{c +}{hline 34}   F(18, 2024)     = {res}   166.58
+{txt}       Model {c |} {res} 7720.01631        18  428.889795   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 5211.13606     2,024  2.57467197   {txt}R-squared       ={res}    0.5970
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.5934
+{txt}       Total {c |} {res} 12931.1524     2,042  6.33259176   {txt}Root MSE        =   {res} 1.6046
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}           ln_movers_plus1{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 15}ln_pop_orig {c |}{col 28}{res}{space 2} 1.337446{col 40}{space 2} .0490138{col 51}{space 1}   27.29{col 60}{space 3}0.000{col 68}{space 4} 1.241324{col 81}{space 3} 1.433569
+{txt}{space 15}ln_pop_dest {c |}{col 28}{res}{space 2} 1.150192{col 40}{space 2} .0510431{col 51}{space 1}   22.53{col 60}{space 3}0.000{col 68}{space 4}  1.05009{col 81}{space 3} 1.250295
+{txt}{space 19}ln_dist {c |}{col 28}{res}{space 2}-1.339011{col 40}{space 2} .0529422{col 51}{space 1}  -25.29{col 60}{space 3}0.000{col 68}{space 4}-1.442838{col 81}{space 3}-1.235184
+{txt}{space 4}ln_real_income_pc_orig {c |}{col 28}{res}{space 2} 3.378228{col 40}{space 2} .5323749{col 51}{space 1}    6.35{col 60}{space 3}0.000{col 68}{space 4} 2.334168{col 81}{space 3} 4.422288
+{txt}{space 4}ln_real_income_pc_dest {c |}{col 28}{res}{space 2} 1.425465{col 40}{space 2} .5288089{col 51}{space 1}    2.70{col 60}{space 3}0.007{col 68}{space 4} .3883984{col 81}{space 3} 2.462532
+{txt}{space 8}unemploy_rate_orig {c |}{col 28}{res}{space 2}-.0806385{col 40}{space 2} .0612536{col 51}{space 1}   -1.32{col 60}{space 3}0.188{col 68}{space 4}-.2007653{col 81}{space 3} .0394883
+{txt}{space 8}unemploy_rate_dest {c |}{col 28}{res}{space 2}-.0732862{col 40}{space 2} .0633431{col 51}{space 1}   -1.16{col 60}{space 3}0.247{col 68}{space 4}-.1975106{col 81}{space 3} .0509383
+{txt}{space 6}ice_arrest_rate_orig {c |}{col 28}{res}{space 2}-.0467233{col 40}{space 2} .0170423{col 51}{space 1}   -2.74{col 60}{space 3}0.006{col 68}{space 4}-.0801456{col 81}{space 3} -.013301
+{txt}{space 6}ice_arrest_rate_dest {c |}{col 28}{res}{space 2} .0367849{col 40}{space 2} .0289147{col 51}{space 1}    1.27{col 60}{space 3}0.203{col 68}{space 4}-.0199207{col 81}{space 3} .0934905
+{txt}{space 4}fb_share_centered_orig {c |}{col 28}{res}{space 2}-26.00159{col 40}{space 2} 3.241068{col 51}{space 1}   -8.02{col 60}{space 3}0.000{col 68}{space 4}-32.35777{col 81}{space 3}-19.64541
+{txt}{space 4}fb_share_centered_dest {c |}{col 28}{res}{space 2}-14.13497{col 40}{space 2} 3.584698{col 51}{space 1}   -3.94{col 60}{space 3}0.000{col 68}{space 4}-21.16505{col 81}{space 3}-7.104886
+{txt}{space 7}ice_x_fb_share_dest {c |}{col 28}{res}{space 2} .9511649{col 40}{space 2} .3723748{col 51}{space 1}    2.55{col 60}{space 3}0.011{col 68}{space 4} .2208869{col 81}{space 3} 1.681443
+{txt}{space 11}bach_share_orig {c |}{col 28}{res}{space 2}-8.070797{col 40}{space 2} 1.386591{col 51}{space 1}   -5.82{col 60}{space 3}0.000{col 68}{space 4}-10.79009{col 81}{space 3}-5.351501
+{txt}{space 11}bach_share_dest {c |}{col 28}{res}{space 2}-6.300526{col 40}{space 2} 1.400957{col 51}{space 1}   -4.50{col 60}{space 3}0.000{col 68}{space 4}-9.047994{col 81}{space 3}-3.553058
+{txt}{space 7}ln_median_rent_orig {c |}{col 28}{res}{space 2} 4.649556{col 40}{space 2} .4247773{col 51}{space 1}   10.95{col 60}{space 3}0.000{col 68}{space 4}  3.81651{col 81}{space 3} 5.482603
+{txt}{space 7}ln_median_rent_dest {c |}{col 28}{res}{space 2} 4.072089{col 40}{space 2} .4367043{col 51}{space 1}    9.32{col 60}{space 3}0.000{col 68}{space 4} 3.215653{col 81}{space 3} 4.928526
+{txt}limited_english_share_orig {c |}{col 28}{res}{space 2} 27.08007{col 40}{space 2} 4.376357{col 51}{space 1}    6.19{col 60}{space 3}0.000{col 68}{space 4} 18.49743{col 81}{space 3}  35.6627
+{txt}limited_english_share_dest {c |}{col 28}{res}{space 2} 11.74992{col 40}{space 2} 4.621125{col 51}{space 1}    2.54{col 60}{space 3}0.011{col 68}{space 4} 2.687261{col 81}{space 3} 20.81258
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-134.5116{col 40}{space 2} 10.80326{col 51}{space 1}  -12.45{col 60}{space 3}0.000{col 68}{space 4}-155.6983{col 81}{space 3}-113.3249
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. outreg2 using fp_table, word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table.rtf"'"':fp_table.rtf}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics"' :dir}{com} : {txt}{stata `"seeout using "fp_table.txt""':seeout}
+
+{com}. shellout using `"fp_table.rtf"'
+
+. regress ln_movers_plus1 $main $marg
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}     2,043
+{txt}{hline 13}{c +}{hline 34}   F(19, 2023)     = {res}   157.76
+{txt}       Model {c |} {res} 7720.59247        19  406.346972   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res}  5210.5599     2,023  2.57565986   {txt}R-squared       ={res}    0.5971
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.5933
+{txt}       Total {c |} {res} 12931.1524     2,042  6.33259176   {txt}Root MSE        =   {res} 1.6049
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}           ln_movers_plus1{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 15}ln_pop_orig {c |}{col 28}{res}{space 2} 1.331555{col 40}{space 2} .0505812{col 51}{space 1}   26.33{col 60}{space 3}0.000{col 68}{space 4} 1.232358{col 81}{space 3} 1.430751
+{txt}{space 15}ln_pop_dest {c |}{col 28}{res}{space 2} 1.150114{col 40}{space 2} .0510531{col 51}{space 1}   22.53{col 60}{space 3}0.000{col 68}{space 4} 1.049992{col 81}{space 3} 1.250236
+{txt}{space 19}ln_dist {c |}{col 28}{res}{space 2}  -1.3387{col 40}{space 2} .0529565{col 51}{space 1}  -25.28{col 60}{space 3}0.000{col 68}{space 4}-1.442554{col 81}{space 3}-1.234845
+{txt}{space 4}ln_real_income_pc_orig {c |}{col 28}{res}{space 2} 3.396271{col 40}{space 2} .5338419{col 51}{space 1}    6.36{col 60}{space 3}0.000{col 68}{space 4} 2.349334{col 81}{space 3} 4.443208
+{txt}{space 4}ln_real_income_pc_dest {c |}{col 28}{res}{space 2} 1.422521{col 40}{space 2}  .528947{col 51}{space 1}    2.69{col 60}{space 3}0.007{col 68}{space 4} .3851835{col 81}{space 3} 2.459859
+{txt}{space 8}unemploy_rate_orig {c |}{col 28}{res}{space 2}-.0726275{col 40}{space 2} .0635637{col 51}{space 1}   -1.14{col 60}{space 3}0.253{col 68}{space 4}-.1972846{col 81}{space 3} .0520297
+{txt}{space 8}unemploy_rate_dest {c |}{col 28}{res}{space 2}-.0728926{col 40}{space 2} .0633607{col 51}{space 1}   -1.15{col 60}{space 3}0.250{col 68}{space 4}-.1971517{col 81}{space 3} .0513664
+{txt}{space 6}ice_arrest_rate_orig {c |}{col 28}{res}{space 2} -.035723{col 40}{space 2} .0288357{col 51}{space 1}   -1.24{col 60}{space 3}0.216{col 68}{space 4}-.0922737{col 81}{space 3} .0208277
+{txt}{space 6}ice_arrest_rate_dest {c |}{col 28}{res}{space 2} .0370494{col 40}{space 2} .0289256{col 51}{space 1}    1.28{col 60}{space 3}0.200{col 68}{space 4}-.0196777{col 81}{space 3} .0937765
+{txt}{space 4}fb_share_centered_orig {c |}{col 28}{res}{space 2}-25.35171{col 40}{space 2} 3.520878{col 51}{space 1}   -7.20{col 60}{space 3}0.000{col 68}{space 4}-32.25664{col 81}{space 3}-18.44679
+{txt}{space 4}fb_share_centered_dest {c |}{col 28}{res}{space 2}-14.12083{col 40}{space 2} 3.585511{col 51}{space 1}   -3.94{col 60}{space 3}0.000{col 68}{space 4} -21.1525{col 81}{space 3}-7.089147
+{txt}{space 7}ice_x_fb_share_orig {c |}{col 28}{res}{space 2} .1771418{col 40}{space 2}  .374536{col 51}{space 1}    0.47{col 60}{space 3}0.636{col 68}{space 4}-.5573747{col 81}{space 3} .9116582
+{txt}{space 7}ice_x_fb_share_dest {c |}{col 28}{res}{space 2} .9550003{col 40}{space 2} .3725345{col 51}{space 1}    2.56{col 60}{space 3}0.010{col 68}{space 4}  .224409{col 81}{space 3} 1.685592
+{txt}{space 11}bach_share_orig {c |}{col 28}{res}{space 2}  -8.0292{col 40}{space 2} 1.389643{col 51}{space 1}   -5.78{col 60}{space 3}0.000{col 68}{space 4}-10.75448{col 81}{space 3}-5.303919
+{txt}{space 11}bach_share_dest {c |}{col 28}{res}{space 2}-6.294081{col 40}{space 2} 1.401292{col 51}{space 1}   -4.49{col 60}{space 3}0.000{col 68}{space 4}-9.042206{col 81}{space 3}-3.545955
+{txt}{space 7}ln_median_rent_orig {c |}{col 28}{res}{space 2} 4.625787{col 40}{space 2} .4278208{col 51}{space 1}   10.81{col 60}{space 3}0.000{col 68}{space 4} 3.786772{col 81}{space 3} 5.464803
+{txt}{space 7}ln_median_rent_dest {c |}{col 28}{res}{space 2} 4.070454{col 40}{space 2} .4368017{col 51}{space 1}    9.32{col 60}{space 3}0.000{col 68}{space 4} 3.213825{col 81}{space 3} 4.927082
+{txt}limited_english_share_orig {c |}{col 28}{res}{space 2} 26.52726{col 40}{space 2} 4.530561{col 51}{space 1}    5.86{col 60}{space 3}0.000{col 68}{space 4} 17.64221{col 81}{space 3} 35.41231
+{txt}limited_english_share_dest {c |}{col 28}{res}{space 2} 11.73996{col 40}{space 2} 4.622059{col 51}{space 1}    2.54{col 60}{space 3}0.011{col 68}{space 4} 2.675465{col 81}{space 3} 20.80445
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-134.4374{col 40}{space 2} 10.80648{col 51}{space 1}  -12.44{col 60}{space 3}0.000{col 68}{space 4}-155.6304{col 81}{space 3}-113.2444
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. estat ovtest
+
+{txt}Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of {res:ln_movers_plus1}
+
+H0: Model has no omitted variables
+
+{ralign 10:F({res:3}, {res:2020})} = {res}{ralign 6:29.93}
+{txt}{ralign 10:Prob > F} = {res}{ralign 6:0.0000}
+
+{com}. 
+. estat hettest
+
+{txt}Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+{p 0 11 0}Variable:{space 1}{res:{txt:Fitted values of} {res:ln_movers_plus1}}{p_end}
+
+H0: Constant variance
+
+{ralign 11:chi2({res:1})} = {res}{ralign 6:788.09}
+{txt}{ralign 11:Prob > chi2} = {res}{ralign 6:0.0000}
+
+{com}. 
+. estat imtest, white
+
+{txt}White's test
+H0: Homoskedasticity
+Ha: Unrestricted heteroskedasticity
+
+{ralign 11:chi2({res:195})} = {res}{ralign 6:596.48}
+{txt}{ralign 11:Prob > chi2} = {res}{ralign 6:0.0000}
+
+{txt}Cameron & Trivedi's decomposition of IM-test
+
+{hline 21}{c TT}{hline 28}
+{ralign 20:Source} {c |}       chi2     df         p
+{hline 21}{c +}{hline 28}
+{ralign 20:Heteroskedasticity} {c |}{res}     596.48    195    0.0000
+{txt}{ralign 20:Skewness} {c |}{res}     210.32     19    0.0000
+{txt}{ralign 20:Kurtosis} {c |}{res}      82.43      1    0.0000
+{txt}{hline 21}{c +}{hline 28}
+{ralign 20:Total} {c |}{res}     889.23    215    0.0000
+{txt}{hline 21}{c BT}{hline 28}
+
+{com}. regress ln_movers_plus1 $main $marg, robust
+
+{txt}Linear regression                               Number of obs     = {res}     2,043
+                                                {txt}F(19, 2023)       =  {res}   110.98
+                                                {txt}Prob > F          = {res}    0.0000
+                                                {txt}R-squared         = {res}    0.5971
+                                                {txt}Root MSE          =    {res} 1.6049
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 28}{c |}{col 40}    Robust
+{col 1}           ln_movers_plus1{col 28}{c |} Coefficient{col 40}  std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 15}ln_pop_orig {c |}{col 28}{res}{space 2} 1.331555{col 40}{space 2} .0583941{col 51}{space 1}   22.80{col 60}{space 3}0.000{col 68}{space 4} 1.217036{col 81}{space 3} 1.446073
+{txt}{space 15}ln_pop_dest {c |}{col 28}{res}{space 2} 1.150114{col 40}{space 2} .0548939{col 51}{space 1}   20.95{col 60}{space 3}0.000{col 68}{space 4} 1.042459{col 81}{space 3} 1.257768
+{txt}{space 19}ln_dist {c |}{col 28}{res}{space 2}  -1.3387{col 40}{space 2} .0479411{col 51}{space 1}  -27.92{col 60}{space 3}0.000{col 68}{space 4}-1.432719{col 81}{space 3}-1.244681
+{txt}{space 4}ln_real_income_pc_orig {c |}{col 28}{res}{space 2} 3.396271{col 40}{space 2} .6430838{col 51}{space 1}    5.28{col 60}{space 3}0.000{col 68}{space 4} 2.135095{col 81}{space 3} 4.657447
+{txt}{space 4}ln_real_income_pc_dest {c |}{col 28}{res}{space 2} 1.422521{col 40}{space 2} .6325499{col 51}{space 1}    2.25{col 60}{space 3}0.025{col 68}{space 4} .1820039{col 81}{space 3} 2.663039
+{txt}{space 8}unemploy_rate_orig {c |}{col 28}{res}{space 2}-.0726275{col 40}{space 2} .0561995{col 51}{space 1}   -1.29{col 60}{space 3}0.196{col 68}{space 4}-.1828423{col 81}{space 3} .0375874
+{txt}{space 8}unemploy_rate_dest {c |}{col 28}{res}{space 2}-.0728926{col 40}{space 2} .0593068{col 51}{space 1}   -1.23{col 60}{space 3}0.219{col 68}{space 4}-.1892014{col 81}{space 3} .0434161
+{txt}{space 6}ice_arrest_rate_orig {c |}{col 28}{res}{space 2} -.035723{col 40}{space 2} .0226898{col 51}{space 1}   -1.57{col 60}{space 3}0.116{col 68}{space 4}-.0802208{col 81}{space 3} .0087749
+{txt}{space 6}ice_arrest_rate_dest {c |}{col 28}{res}{space 2} .0370494{col 40}{space 2} .0234806{col 51}{space 1}    1.58{col 60}{space 3}0.115{col 68}{space 4}-.0089993{col 81}{space 3}  .083098
+{txt}{space 4}fb_share_centered_orig {c |}{col 28}{res}{space 2}-25.35171{col 40}{space 2}   3.6615{col 51}{space 1}   -6.92{col 60}{space 3}0.000{col 68}{space 4}-32.53242{col 81}{space 3}-18.17101
+{txt}{space 4}fb_share_centered_dest {c |}{col 28}{res}{space 2}-14.12083{col 40}{space 2} 3.694647{col 51}{space 1}   -3.82{col 60}{space 3}0.000{col 68}{space 4}-21.36654{col 81}{space 3}-6.875116
+{txt}{space 7}ice_x_fb_share_orig {c |}{col 28}{res}{space 2} .1771418{col 40}{space 2} .2886105{col 51}{space 1}    0.61{col 60}{space 3}0.539{col 68}{space 4}-.3888631{col 81}{space 3} .7431466
+{txt}{space 7}ice_x_fb_share_dest {c |}{col 28}{res}{space 2} .9550003{col 40}{space 2} .3118845{col 51}{space 1}    3.06{col 60}{space 3}0.002{col 68}{space 4} .3433521{col 81}{space 3} 1.566649
+{txt}{space 11}bach_share_orig {c |}{col 28}{res}{space 2}  -8.0292{col 40}{space 2}  1.43098{col 51}{space 1}   -5.61{col 60}{space 3}0.000{col 68}{space 4}-10.83555{col 81}{space 3}-5.222852
+{txt}{space 11}bach_share_dest {c |}{col 28}{res}{space 2}-6.294081{col 40}{space 2} 1.425345{col 51}{space 1}   -4.42{col 60}{space 3}0.000{col 68}{space 4}-9.089378{col 81}{space 3}-3.498784
+{txt}{space 7}ln_median_rent_orig {c |}{col 28}{res}{space 2} 4.625787{col 40}{space 2} .4441046{col 51}{space 1}   10.42{col 60}{space 3}0.000{col 68}{space 4} 3.754837{col 81}{space 3} 5.496737
+{txt}{space 7}ln_median_rent_dest {c |}{col 28}{res}{space 2} 4.070454{col 40}{space 2} .4201143{col 51}{space 1}    9.69{col 60}{space 3}0.000{col 68}{space 4} 3.246552{col 81}{space 3} 4.894355
+{txt}limited_english_share_orig {c |}{col 28}{res}{space 2} 26.52726{col 40}{space 2} 4.714226{col 51}{space 1}    5.63{col 60}{space 3}0.000{col 68}{space 4} 17.28202{col 81}{space 3} 35.77251
+{txt}limited_english_share_dest {c |}{col 28}{res}{space 2} 11.73996{col 40}{space 2} 4.807277{col 51}{space 1}    2.44{col 60}{space 3}0.015{col 68}{space 4} 2.312228{col 81}{space 3} 21.16769
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-134.4374{col 40}{space 2} 12.40595{col 51}{space 1}  -10.84{col 60}{space 3}0.000{col 68}{space 4}-158.7672{col 81}{space 3}-110.1076
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. outreg2 using fp_table, word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table.rtf"'"':fp_table.rtf}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics"' :dir}{com} : {txt}{stata `"seeout using "fp_table.txt""':seeout}
+
+{com}. shellout using `"fp_table.rtf"'
+
+. regress ln_movers_plus1 $main $marg $regs
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}     2,043
+{txt}{hline 13}{c +}{hline 34}   F(25, 2017)     = {res}   145.29
+{txt}       Model {c |} {res} 8314.25379        25  332.570152   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 4616.89858     2,017  2.28899285   {txt}R-squared       ={res}    0.6430
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.6385
+{txt}       Total {c |} {res} 12931.1524     2,042  6.33259176   {txt}Root MSE        =   {res} 1.5129
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}           ln_movers_plus1{col 28}{c |} Coefficient{col 40}  Std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 15}ln_pop_orig {c |}{col 28}{res}{space 2} 1.447355{col 40}{space 2} .0564353{col 51}{space 1}   25.65{col 60}{space 3}0.000{col 68}{space 4} 1.336678{col 81}{space 3} 1.558033
+{txt}{space 15}ln_pop_dest {c |}{col 28}{res}{space 2} 1.272401{col 40}{space 2} .0573739{col 51}{space 1}   22.18{col 60}{space 3}0.000{col 68}{space 4} 1.159883{col 81}{space 3}  1.38492
+{txt}{space 19}ln_dist {c |}{col 28}{res}{space 2}-1.544181{col 40}{space 2} .0517362{col 51}{space 1}  -29.85{col 60}{space 3}0.000{col 68}{space 4}-1.645643{col 81}{space 3}-1.442719
+{txt}{space 4}ln_real_income_pc_orig {c |}{col 28}{res}{space 2}  1.67417{col 40}{space 2} .5418148{col 51}{space 1}    3.09{col 60}{space 3}0.002{col 68}{space 4} .6115951{col 81}{space 3} 2.736745
+{txt}{space 4}ln_real_income_pc_dest {c |}{col 28}{res}{space 2} .0250787{col 40}{space 2} .5411299{col 51}{space 1}    0.05{col 60}{space 3}0.963{col 68}{space 4}-1.036153{col 81}{space 3} 1.086311
+{txt}{space 8}unemploy_rate_orig {c |}{col 28}{res}{space 2}-.2560937{col 40}{space 2} .0642092{col 51}{space 1}   -3.99{col 60}{space 3}0.000{col 68}{space 4}-.3820169{col 81}{space 3}-.1301704
+{txt}{space 8}unemploy_rate_dest {c |}{col 28}{res}{space 2}-.2265307{col 40}{space 2} .0639815{col 51}{space 1}   -3.54{col 60}{space 3}0.000{col 68}{space 4}-.3520074{col 81}{space 3} -.101054
+{txt}{space 6}ice_arrest_rate_orig {c |}{col 28}{res}{space 2} .0306064{col 40}{space 2} .0307389{col 51}{space 1}    1.00{col 60}{space 3}0.320{col 68}{space 4}-.0296768{col 81}{space 3} .0908896
+{txt}{space 6}ice_arrest_rate_dest {c |}{col 28}{res}{space 2} .0631261{col 40}{space 2} .0310207{col 51}{space 1}    2.03{col 60}{space 3}0.042{col 68}{space 4} .0022901{col 81}{space 3} .1239621
+{txt}{space 4}fb_share_centered_orig {c |}{col 28}{res}{space 2}-1.481796{col 40}{space 2}   4.2652{col 51}{space 1}   -0.35{col 60}{space 3}0.728{col 68}{space 4}-9.846454{col 81}{space 3} 6.882862
+{txt}{space 4}fb_share_centered_dest {c |}{col 28}{res}{space 2}    4.835{col 40}{space 2} 4.356766{col 51}{space 1}    1.11{col 60}{space 3}0.267{col 68}{space 4}-3.709232{col 81}{space 3} 13.37923
+{txt}{space 7}ice_x_fb_share_orig {c |}{col 28}{res}{space 2}  .723795{col 40}{space 2} .3696195{col 51}{space 1}    1.96{col 60}{space 3}0.050{col 68}{space 4}-.0010809{col 81}{space 3} 1.448671
+{txt}{space 7}ice_x_fb_share_dest {c |}{col 28}{res}{space 2} 1.272292{col 40}{space 2} .3685089{col 51}{space 1}    3.45{col 60}{space 3}0.001{col 68}{space 4} .5495938{col 81}{space 3}  1.99499
+{txt}{space 11}bach_share_orig {c |}{col 28}{res}{space 2}-1.602325{col 40}{space 2} 1.471199{col 51}{space 1}   -1.09{col 60}{space 3}0.276{col 68}{space 4}-4.487553{col 81}{space 3} 1.282903
+{txt}{space 11}bach_share_dest {c |}{col 28}{res}{space 2}-.1302891{col 40}{space 2} 1.497418{col 51}{space 1}   -0.09{col 60}{space 3}0.931{col 68}{space 4}-3.066937{col 81}{space 3} 2.806359
+{txt}{space 7}ln_median_rent_orig {c |}{col 28}{res}{space 2} .8782351{col 40}{space 2} .6114218{col 51}{space 1}    1.44{col 60}{space 3}0.151{col 68}{space 4}-.3208491{col 81}{space 3} 2.077319
+{txt}{space 7}ln_median_rent_dest {c |}{col 28}{res}{space 2} .4402136{col 40}{space 2}  .630142{col 51}{space 1}    0.70{col 60}{space 3}0.485{col 68}{space 4}-.7955837{col 81}{space 3} 1.676011
+{txt}limited_english_share_orig {c |}{col 28}{res}{space 2} 2.005992{col 40}{space 2} 5.268805{col 51}{space 1}    0.38{col 60}{space 3}0.703{col 68}{space 4}-8.326875{col 81}{space 3} 12.33886
+{txt}limited_english_share_dest {c |}{col 28}{res}{space 2} -7.06589{col 40}{space 2} 5.368185{col 51}{space 1}   -1.32{col 60}{space 3}0.188{col 68}{space 4}-17.59366{col 81}{space 3} 3.461877
+{txt}{space 14}midwest_orig {c |}{col 28}{res}{space 2} .4845854{col 40}{space 2} .1387836{col 51}{space 1}    3.49{col 60}{space 3}0.000{col 68}{space 4} .2124112{col 81}{space 3} .7567595
+{txt}{space 16}south_orig {c |}{col 28}{res}{space 2} .2950359{col 40}{space 2} .1440045{col 51}{space 1}    2.05{col 60}{space 3}0.041{col 68}{space 4} .0126228{col 81}{space 3} .5774489
+{txt}{space 17}west_orig {c |}{col 28}{res}{space 2} 1.676958{col 40}{space 2} .1406631{col 51}{space 1}   11.92{col 60}{space 3}0.000{col 68}{space 4} 1.401098{col 81}{space 3} 1.952818
+{txt}{space 14}midwest_dest {c |}{col 28}{res}{space 2} .2693548{col 40}{space 2} .1378404{col 51}{space 1}    1.95{col 60}{space 3}0.051{col 68}{space 4}-.0009697{col 81}{space 3} .5396793
+{txt}{space 16}south_dest {c |}{col 28}{res}{space 2} .3650775{col 40}{space 2}  .143298{col 51}{space 1}    2.55{col 60}{space 3}0.011{col 68}{space 4} .0840499{col 81}{space 3} .6461051
+{txt}{space 17}west_dest {c |}{col 28}{res}{space 2} 1.451954{col 40}{space 2} .1436803{col 51}{space 1}   10.11{col 60}{space 3}0.000{col 68}{space 4} 1.170177{col 81}{space 3} 1.733731
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-51.49348{col 40}{space 2} 12.09156{col 51}{space 1}   -4.26{col 60}{space 3}0.000{col 68}{space 4}-75.20673{col 81}{space 3}-27.78022
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. outreg2 using fp_table_regions, replace word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table_regions.rtf"'"':fp_table_regions.rtf}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics"' :dir}{com} : {txt}{stata `"seeout using "fp_table_regions.txt""':seeout}
+
+{com}. shellout using `"fp_table_regions.rtf"'
+
+. test $regs
+
+{p 0 7}{space 1}{text:( 1)}{space 1} {res}midwest_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 2)}{space 1} south_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 3)}{space 1} west_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 4)}{space 1} midwest_dest = 0{p_end}
+{p 0 7}{space 1}{text:( 5)}{space 1} south_dest = 0{p_end}
+{p 0 7}{space 1}{text:( 6)}{space 1} west_dest = 0{p_end}
+
+{txt}       F(  6,  2017) ={res}   43.23
+{txt}{col 13}Prob > F ={res}    0.0000
+
+{com}. 
+. test midwest_orig south_orig west_orig
+
+{p 0 7}{space 1}{text:( 1)}{space 1} {res}midwest_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 2)}{space 1} south_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 3)}{space 1} west_orig = 0{p_end}
+
+{txt}       F(  3,  2017) ={res}   54.42
+{txt}{col 13}Prob > F ={res}    0.0000
+
+{com}. 
+. test midwest_dest south_dest west_dest
+
+{p 0 7}{space 1}{text:( 1)}{space 1} {res}midwest_dest = 0{p_end}
+{p 0 7}{space 1}{text:( 2)}{space 1} south_dest = 0{p_end}
+{p 0 7}{space 1}{text:( 3)}{space 1} west_dest = 0{p_end}
+
+{txt}       F(  3,  2017) ={res}   35.34
+{txt}{col 13}Prob > F ={res}    0.0000
+
+{com}. 
+. test ice_x_fb_share_dest
+
+{p 0 7}{space 1}{text:( 1)}{space 1} {res}ice_x_fb_share_dest = 0{p_end}
+
+{txt}       F(  1,  2017) ={res}   11.92
+{txt}{col 13}Prob > F ={res}    0.0006
+
+{com}. 
+. test ice_arrest_rate_orig ice_x_fb_share_orig
+
+{p 0 7}{space 1}{text:( 1)}{space 1} {res}ice_arrest_rate_orig = 0{p_end}
+{p 0 7}{space 1}{text:( 2)}{space 1} ice_x_fb_share_orig = 0{p_end}
+
+{txt}       F(  2,  2017) ={res}    2.35
+{txt}{col 13}Prob > F ={res}    0.0953
+
+{com}. 
+. estat ovtest
+
+{txt}Ramsey RESET test for omitted variables
+Omitted: Powers of fitted values of {res:ln_movers_plus1}
+
+H0: Model has no omitted variables
+
+{ralign 10:F({res:3}, {res:2014})} = {res}{ralign 6:48.70}
+{txt}{ralign 10:Prob > F} = {res}{ralign 6:0.0000}
+
+{com}. 
+. estat hettest
+
+{txt}Breusch–Pagan/Cook–Weisberg test for heteroskedasticity 
+Assumption: Normal error terms
+{p 0 11 0}Variable:{space 1}{res:{txt:Fitted values of} {res:ln_movers_plus1}}{p_end}
+
+H0: Constant variance
+
+{ralign 11:chi2({res:1})} = {res}{ralign 6:838.61}
+{txt}{ralign 11:Prob > chi2} = {res}{ralign 6:0.0000}
+
+{com}. 
+. estat imtest, white
+
+{txt}White's test
+H0: Homoskedasticity
+Ha: Unrestricted heteroskedasticity
+
+{ralign 11:chi2({res:264})} = {res}{ralign 6:691.78}
+{txt}{ralign 11:Prob > chi2} = {res}{ralign 6:0.0000}
+
+{txt}Cameron & Trivedi's decomposition of IM-test
+
+{hline 21}{c TT}{hline 28}
+{ralign 20:Source} {c |}       chi2     df         p
+{hline 21}{c +}{hline 28}
+{ralign 20:Heteroskedasticity} {c |}{res}     691.78    264    0.0000
+{txt}{ralign 20:Skewness} {c |}{res}     219.50     25    0.0000
+{txt}{ralign 20:Kurtosis} {c |}{res}      86.77      1    0.0000
+{txt}{hline 21}{c +}{hline 28}
+{ralign 20:Total} {c |}{res}     998.05    290    0.0000
+{txt}{hline 21}{c BT}{hline 28}
+
+{com}. regress ln_movers_plus1 $main $marg $regs, robust
+
+{txt}Linear regression                               Number of obs     = {res}     2,043
+                                                {txt}F(25, 2017)       =  {res}    94.53
+                                                {txt}Prob > F          = {res}    0.0000
+                                                {txt}R-squared         = {res}    0.6430
+                                                {txt}Root MSE          =    {res} 1.5129
+
+{txt}{hline 27}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 28}{c |}{col 40}    Robust
+{col 1}           ln_movers_plus1{col 28}{c |} Coefficient{col 40}  std. err.{col 52}      t{col 60}   P>|t|{col 68}     [95% con{col 81}f. interval]
+{hline 27}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 15}ln_pop_orig {c |}{col 28}{res}{space 2} 1.447355{col 40}{space 2} .0699806{col 51}{space 1}   20.68{col 60}{space 3}0.000{col 68}{space 4} 1.310113{col 81}{space 3} 1.584597
+{txt}{space 15}ln_pop_dest {c |}{col 28}{res}{space 2} 1.272401{col 40}{space 2} .0668403{col 51}{space 1}   19.04{col 60}{space 3}0.000{col 68}{space 4} 1.141318{col 81}{space 3} 1.403485
+{txt}{space 19}ln_dist {c |}{col 28}{res}{space 2}-1.544181{col 40}{space 2} .0503459{col 51}{space 1}  -30.67{col 60}{space 3}0.000{col 68}{space 4}-1.642916{col 81}{space 3}-1.445446
+{txt}{space 4}ln_real_income_pc_orig {c |}{col 28}{res}{space 2}  1.67417{col 40}{space 2} .6146739{col 51}{space 1}    2.72{col 60}{space 3}0.007{col 68}{space 4} .4687081{col 81}{space 3} 2.879632
+{txt}{space 4}ln_real_income_pc_dest {c |}{col 28}{res}{space 2} .0250787{col 40}{space 2} .6246474{col 51}{space 1}    0.04{col 60}{space 3}0.968{col 68}{space 4}-1.199943{col 81}{space 3}   1.2501
+{txt}{space 8}unemploy_rate_orig {c |}{col 28}{res}{space 2}-.2560937{col 40}{space 2} .0595215{col 51}{space 1}   -4.30{col 60}{space 3}0.000{col 68}{space 4}-.3728237{col 81}{space 3}-.1393637
+{txt}{space 8}unemploy_rate_dest {c |}{col 28}{res}{space 2}-.2265307{col 40}{space 2} .0613232{col 51}{space 1}   -3.69{col 60}{space 3}0.000{col 68}{space 4}-.3467941{col 81}{space 3}-.1062672
+{txt}{space 6}ice_arrest_rate_orig {c |}{col 28}{res}{space 2} .0306064{col 40}{space 2} .0262185{col 51}{space 1}    1.17{col 60}{space 3}0.243{col 68}{space 4}-.0208118{col 81}{space 3} .0820247
+{txt}{space 6}ice_arrest_rate_dest {c |}{col 28}{res}{space 2} .0631261{col 40}{space 2} .0275966{col 51}{space 1}    2.29{col 60}{space 3}0.022{col 68}{space 4} .0090052{col 81}{space 3}  .117247
+{txt}{space 4}fb_share_centered_orig {c |}{col 28}{res}{space 2}-1.481796{col 40}{space 2} 4.657074{col 51}{space 1}   -0.32{col 60}{space 3}0.750{col 68}{space 4}-10.61497{col 81}{space 3} 7.651382
+{txt}{space 4}fb_share_centered_dest {c |}{col 28}{res}{space 2}    4.835{col 40}{space 2} 4.762138{col 51}{space 1}    1.02{col 60}{space 3}0.310{col 68}{space 4}-4.504222{col 81}{space 3} 14.17422
+{txt}{space 7}ice_x_fb_share_orig {c |}{col 28}{res}{space 2}  .723795{col 40}{space 2} .2999123{col 51}{space 1}    2.41{col 60}{space 3}0.016{col 68}{space 4} .1356247{col 81}{space 3} 1.311965
+{txt}{space 7}ice_x_fb_share_dest {c |}{col 28}{res}{space 2} 1.272292{col 40}{space 2} .3303908{col 51}{space 1}    3.85{col 60}{space 3}0.000{col 68}{space 4} .6243488{col 81}{space 3} 1.920235
+{txt}{space 11}bach_share_orig {c |}{col 28}{res}{space 2}-1.602325{col 40}{space 2}  1.45182{col 51}{space 1}   -1.10{col 60}{space 3}0.270{col 68}{space 4}-4.449547{col 81}{space 3} 1.244898
+{txt}{space 11}bach_share_dest {c |}{col 28}{res}{space 2}-.1302891{col 40}{space 2} 1.542114{col 51}{space 1}   -0.08{col 60}{space 3}0.933{col 68}{space 4}-3.154591{col 81}{space 3} 2.894013
+{txt}{space 7}ln_median_rent_orig {c |}{col 28}{res}{space 2} .8782351{col 40}{space 2} .7433221{col 51}{space 1}    1.18{col 60}{space 3}0.238{col 68}{space 4}-.5795241{col 81}{space 3} 2.335994
+{txt}{space 7}ln_median_rent_dest {c |}{col 28}{res}{space 2} .4402136{col 40}{space 2} .7344546{col 51}{space 1}    0.60{col 60}{space 3}0.549{col 68}{space 4}-1.000155{col 81}{space 3} 1.880582
+{txt}limited_english_share_orig {c |}{col 28}{res}{space 2} 2.005992{col 40}{space 2} 5.697995{col 51}{space 1}    0.35{col 60}{space 3}0.725{col 68}{space 4}-9.168578{col 81}{space 3} 13.18056
+{txt}limited_english_share_dest {c |}{col 28}{res}{space 2} -7.06589{col 40}{space 2} 5.838902{col 51}{space 1}   -1.21{col 60}{space 3}0.226{col 68}{space 4} -18.5168{col 81}{space 3} 4.385019
+{txt}{space 14}midwest_orig {c |}{col 28}{res}{space 2} .4845854{col 40}{space 2} .1471851{col 51}{space 1}    3.29{col 60}{space 3}0.001{col 68}{space 4} .1959346{col 81}{space 3} .7732361
+{txt}{space 16}south_orig {c |}{col 28}{res}{space 2} .2950359{col 40}{space 2} .1434812{col 51}{space 1}    2.06{col 60}{space 3}0.040{col 68}{space 4} .0136491{col 81}{space 3} .5764227
+{txt}{space 17}west_orig {c |}{col 28}{res}{space 2} 1.676958{col 40}{space 2} .1671388{col 51}{space 1}   10.03{col 60}{space 3}0.000{col 68}{space 4} 1.349175{col 81}{space 3}  2.00474
+{txt}{space 14}midwest_dest {c |}{col 28}{res}{space 2} .2693548{col 40}{space 2} .1474269{col 51}{space 1}    1.83{col 60}{space 3}0.068{col 68}{space 4}  -.01977{col 81}{space 3} .5584796
+{txt}{space 16}south_dest {c |}{col 28}{res}{space 2} .3650775{col 40}{space 2}  .144658{col 51}{space 1}    2.52{col 60}{space 3}0.012{col 68}{space 4} .0813829{col 81}{space 3} .6487721
+{txt}{space 17}west_dest {c |}{col 28}{res}{space 2} 1.451954{col 40}{space 2} .1634472{col 51}{space 1}    8.88{col 60}{space 3}0.000{col 68}{space 4} 1.131411{col 81}{space 3} 1.772497
+{txt}{space 21}_cons {c |}{col 28}{res}{space 2}-51.49348{col 40}{space 2} 13.54483{col 51}{space 1}   -3.80{col 60}{space 3}0.000{col 68}{space 4}-78.05679{col 81}{space 3}-24.93016
+{txt}{hline 27}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. outreg2 using fp_table_regions, word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table_regions.rtf"'"':fp_table_regions.rtf}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics"' :dir}{com} : {txt}{stata `"seeout using "fp_table_regions.txt""':seeout}
+
+{com}. shellout using `"fp_table_regions.rtf"'
+
+. regress ln_movers_plus1 ln_pop_orig ln_pop_dest ln_dist ln_real_income_pc_orig ln_real_income_pc_dest unemploy_rate_orig unemploy_rate_dest ice_arrest_rate_orig ice_arrest_rate_dest fb_share_orig fb_share_dest ice_x_fb_share_uncentered_orig ice_x_fb_share_uncentered_dest $marg
+
+{txt}      Source {c |}       SS           df       MS      Number of obs   ={res}     2,043
+{txt}{hline 13}{c +}{hline 34}   F(19, 2023)     = {res}   157.76
+{txt}       Model {c |} {res}  7720.5924        19  406.346969   {txt}Prob > F        ={res}    0.0000
+{txt}    Residual {c |} {res} 5210.55997     2,023   2.5756599   {txt}R-squared       ={res}    0.5971
+{txt}{hline 13}{c +}{hline 34}   Adj R-squared   ={res}    0.5933
+{txt}       Total {c |} {res} 12931.1524     2,042  6.33259176   {txt}Root MSE        =   {res} 1.6049
+
+{txt}{hline 31}{c TT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{col 1}               ln_movers_plus1{col 32}{c |} Coefficient{col 44}  Std. err.{col 56}      t{col 64}   P>|t|{col 72}     [95% con{col 85}f. interval]
+{hline 31}{c +}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{space 19}ln_pop_orig {c |}{col 32}{res}{space 2} 1.331555{col 44}{space 2} .0505812{col 55}{space 1}   26.33{col 64}{space 3}0.000{col 72}{space 4} 1.232358{col 85}{space 3} 1.430751
+{txt}{space 19}ln_pop_dest {c |}{col 32}{res}{space 2} 1.150114{col 44}{space 2} .0510531{col 55}{space 1}   22.53{col 64}{space 3}0.000{col 72}{space 4} 1.049992{col 85}{space 3} 1.250236
+{txt}{space 23}ln_dist {c |}{col 32}{res}{space 2}  -1.3387{col 44}{space 2} .0529565{col 55}{space 1}  -25.28{col 64}{space 3}0.000{col 72}{space 4}-1.442554{col 85}{space 3}-1.234845
+{txt}{space 8}ln_real_income_pc_orig {c |}{col 32}{res}{space 2} 3.396271{col 44}{space 2} .5338419{col 55}{space 1}    6.36{col 64}{space 3}0.000{col 72}{space 4} 2.349334{col 85}{space 3} 4.443208
+{txt}{space 8}ln_real_income_pc_dest {c |}{col 32}{res}{space 2} 1.422521{col 44}{space 2}  .528947{col 55}{space 1}    2.69{col 64}{space 3}0.007{col 72}{space 4} .3851835{col 85}{space 3} 2.459859
+{txt}{space 12}unemploy_rate_orig {c |}{col 32}{res}{space 2}-.0726274{col 44}{space 2} .0635637{col 55}{space 1}   -1.14{col 64}{space 3}0.253{col 72}{space 4}-.1972846{col 85}{space 3} .0520297
+{txt}{space 12}unemploy_rate_dest {c |}{col 32}{res}{space 2}-.0728926{col 44}{space 2} .0633607{col 55}{space 1}   -1.15{col 64}{space 3}0.250{col 72}{space 4}-.1971517{col 85}{space 3} .0513664
+{txt}{space 10}ice_arrest_rate_orig {c |}{col 32}{res}{space 2}-.0555629{col 44}{space 2} .0252955{col 55}{space 1}   -2.20{col 64}{space 3}0.028{col 72}{space 4}-.1051708{col 85}{space 3} -.005955
+{txt}{space 10}ice_arrest_rate_dest {c |}{col 32}{res}{space 2}-.0699107{col 44}{space 2} .0246671{col 55}{space 1}   -2.83{col 64}{space 3}0.005{col 72}{space 4}-.1182863{col 85}{space 3} -.021535
+{txt}{space 17}fb_share_orig {c |}{col 32}{res}{space 2}-25.86414{col 44}{space 2}  3.25469{col 55}{space 1}   -7.95{col 64}{space 3}0.000{col 72}{space 4}-32.24703{col 85}{space 3}-19.48125
+{txt}{space 17}fb_share_dest {c |}{col 32}{res}{space 2}-16.88343{col 44}{space 2} 3.312739{col 55}{space 1}   -5.10{col 64}{space 3}0.000{col 72}{space 4}-23.38017{col 85}{space 3} -10.3867
+{txt}ice_x_fb_share_uncentered_orig {c |}{col 32}{res}{space 2} .1771418{col 44}{space 2}  .374536{col 55}{space 1}    0.47{col 64}{space 3}0.636{col 72}{space 4}-.5573746{col 85}{space 3} .9116583
+{txt}ice_x_fb_share_uncentered_dest {c |}{col 32}{res}{space 2} .9550003{col 44}{space 2} .3725345{col 55}{space 1}    2.56{col 64}{space 3}0.010{col 72}{space 4} .2244089{col 85}{space 3} 1.685592
+{txt}{space 15}bach_share_orig {c |}{col 32}{res}{space 2}-8.029201{col 44}{space 2} 1.389643{col 55}{space 1}   -5.78{col 64}{space 3}0.000{col 72}{space 4}-10.75448{col 85}{space 3}-5.303919
+{txt}{space 15}bach_share_dest {c |}{col 32}{res}{space 2}-6.294081{col 44}{space 2} 1.401292{col 55}{space 1}   -4.49{col 64}{space 3}0.000{col 72}{space 4}-9.042207{col 85}{space 3}-3.545955
+{txt}{space 11}ln_median_rent_orig {c |}{col 32}{res}{space 2} 4.625787{col 44}{space 2} .4278209{col 55}{space 1}   10.81{col 64}{space 3}0.000{col 72}{space 4} 3.786772{col 85}{space 3} 5.464803
+{txt}{space 11}ln_median_rent_dest {c |}{col 32}{res}{space 2} 4.070453{col 44}{space 2} .4368018{col 55}{space 1}    9.32{col 64}{space 3}0.000{col 72}{space 4} 3.213825{col 85}{space 3} 4.927082
+{txt}{space 4}limited_english_share_orig {c |}{col 32}{res}{space 2} 26.52726{col 44}{space 2} 4.530561{col 55}{space 1}    5.86{col 64}{space 3}0.000{col 72}{space 4} 17.64221{col 85}{space 3} 35.41231
+{txt}{space 4}limited_english_share_dest {c |}{col 32}{res}{space 2} 11.73996{col 44}{space 2} 4.622059{col 55}{space 1}    2.54{col 64}{space 3}0.011{col 72}{space 4} 2.675462{col 85}{space 3} 20.80445
+{txt}{space 25}_cons {c |}{col 32}{res}{space 2}-129.6497{col 44}{space 2} 10.57484{col 55}{space 1}  -12.26{col 64}{space 3}0.000{col 72}{space 4}-150.3884{col 85}{space 3} -108.911
+{txt}{hline 31}{c BT}{hline 11}{hline 11}{hline 9}{hline 8}{hline 13}{hline 12}
+{res}
+{com}. 
+. outreg2 using fp_table_uncentered, replace word 10pct adjr2 addstat(F test, e(F))
+{txt}{stata `"shellout using `"fp_table_uncentered.rtf"'"':fp_table_uncentered.rtf}
+{browse `"C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics"' :dir}{com} : {txt}{stata `"seeout using "fp_table_uncentered.txt""':seeout}
+
+{com}. shellout using `"fp_table_uncentered.rtf"'
+
+. log close
+      {txt}name:  {res}<unnamed>
+       {txt}log:  {res}C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\Data Sets- STATA\ECO 350 new log file with var names easy to follow.smcl
+  {txt}log type:  {res}smcl
+ {txt}closed on:  {res} 3 Dec 2026, 02:09:46
+{txt}{.-}
+{smcl}
+{txt}{sf}{ul off}{smcl}
+{com}{sf}{ul off}{txt}{.-}
+      name:  {res}<unnamed>
+       {txt}log:  {res}C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\Data Sets- STATA\ECO 350 new log file with var names easy to follow.smcl
+  {txt}log type:  {res}smcl
+ {txt}opened on:  {res} 8 Dec 2026, 12:48:28
+
+{com}. * Checking if RPP is going to change my R square or any of the coeffients
+
+. cd
+{res}C:\Users\irumvaa\Downloads
+
+{com}. C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\FInal Paper RPP test
+{err}command {bf}C{sf} is unrecognized
+{txt}{search r(199), local:r(199);}
+
+{com}. dir C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\FInal Paper RPP test
+{err}invalid '-' 
+{txt}{search r(198), local:r(198);}
+
+{com}. cd "C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\FInal Paper RPP test"
+{res}C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\FInal Paper RPP test
+
+{com}. pwd
+{res}C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\FInal Paper RPP test
+
+{com}. dir
+{txt}  <dir>  12/08/26 12:50  {res}.                 
+{txt}  <dir>  12/08/26 12:40  {res}..                
+{txt}   3.8k  12/08/26 12:46  {res}add_rpp_regression.do
+{txt} 549.5k  12/03/26  1:46  {res}gravity_migration.dta
+{txt}   0.9k  12/08/26 12:02  {res}Regional Price Parities by State 2024 - RPP 2024.csv
+{txt}   4.2k  12/08/26 12:47  {res}rpp_state_2024.dta
+
+{com}. rename state dest
+{res}
+{com}. 
+. rename rpp rpp_dest
+{res}
+{com}. 
+. rename ln_rpp ln_rpp_dest
+{res}
+{com}. 
+. tempfile rpp_d
+
+. 
+. save `rpp_d'
+{txt}{p 0 4 2}
+file {bf}
+C:\Users\irumvaa\AppData\Local\Temp\ST_91f4_000001.tmp{rm}
+saved
+as .dta format
+{p_end}
+
+{com}. use gravity_migration.dta, clear
+{txt}(state to state migration 2024)
+
+{com}. 
+. merge m:1 orig using `rpp_o', keep(master match) generate(merge_o)
+{res}{err}invalid file specification
+{txt}{search r(198), local:r(198);}
+
+{com}. 
+. assert merge_o == 3
+{err}merge_o not found
+{txt}{search r(111), local:r(111);}
+
+{com}. 
+. merge m:1 dest using `rpp_d', keep(master match) generate(merge_d)
+{res}{txt}{p 0 7 2}
+(variable
+{bf:dest} was {bf:str14}, now {bf:str20} to accommodate using data's values)
+{p_end}
+
+{col 5}Result{col 33}Number of obs
+{col 5}{hline 41}
+{col 5}Not matched{col 30}{res}               0
+{txt}{col 5}Matched{col 30}{res}           2,043{txt}  (merge_d==3)
+{col 5}{hline 41}
+
+{com}. 
+. assert merge_d == 3
+
+. 
+. drop merge_o merge_d
+{err}variable {bf}merge_o{sf} not found
+{txt}{search r(111), local:r(111);}
+
+{com}. 
+. 
+. 
+. label variable rpp_orig "RPP 2024 (US = 100), origin"
+{err}variable {bf}rpp_orig{sf} not found
+{txt}{search r(111), local:r(111);}
+
+{com}. 
+. label variable rpp_dest "RPP 2024 (US = 100), destination"
+
+. 
+. label variable ln_rpp_orig "ln(rpp_orig)"
+{err}variable {bf}ln_rpp_orig{sf} not found
+{txt}{search r(111), local:r(111);}
+
+{com}. 
+. label variable ln_rpp_dest "ln(rpp_dest)"
+
+. 
+. save gravity_migration_rpp.dta, replace
+{txt}{p 0 4 2}
+(file {bf}
+gravity_migration_rpp.dta{rm}
+not found)
+{p_end}
+{p 0 4 2}
+file {bf}
+gravity_migration_rpp.dta{rm}
+saved
+{p_end}
+
+{com}. log close
+      {txt}name:  {res}<unnamed>
+       {txt}log:  {res}C:\Users\irumvaa\OneDrive - Berea College\Pictures\Fall 2026\Econometrics\Data Sets- STATA\ECO 350 new log file with var names easy to follow.smcl
+  {txt}log type:  {res}smcl
+ {txt}closed on:  {res} 8 Dec 2026, 12:59:02
+{txt}{.-}
+{smcl}
+{txt}{sf}{ul off}

@@ -1,0 +1,49 @@
+	(1)
+VARIABLES	ln_movers_plus1
+	
+ln_pop_orig	1.332**
+	(0.0506)
+ln_pop_dest	1.150**
+	(0.0511)
+ln_dist	-1.339**
+	(0.0530)
+ln_real_income_pc_orig	3.396**
+	(0.534)
+ln_real_income_pc_dest	1.423**
+	(0.529)
+unemploy_rate_orig	-0.0726
+	(0.0636)
+unemploy_rate_dest	-0.0729
+	(0.0634)
+ice_arrest_rate_orig	-0.0556*
+	(0.0253)
+ice_arrest_rate_dest	-0.0699**
+	(0.0247)
+fb_share_orig	-25.86**
+	(3.255)
+fb_share_dest	-16.88**
+	(3.313)
+ice_x_fb_share_uncentered_orig	0.177
+	(0.375)
+ice_x_fb_share_uncentered_dest	0.955*
+	(0.373)
+bach_share_orig	-8.029**
+	(1.390)
+bach_share_dest	-6.294**
+	(1.401)
+ln_median_rent_orig	4.626**
+	(0.428)
+ln_median_rent_dest	4.070**
+	(0.437)
+limited_english_share_orig	26.53**
+	(4.531)
+limited_english_share_dest	11.74*
+	(4.622)
+Constant	-129.6**
+	(10.57)
+	
+Observations	2,043
+Adjusted R-squared	0.593
+F test	157.8
+Standard errors in parentheses	
+** p<0.01, * p<0.05, + p<0.1	
