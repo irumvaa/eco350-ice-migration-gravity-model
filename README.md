@@ -18,7 +18,7 @@ The paper asks whether people move away from, or toward, states with more immigr
 |---|---|
 | `paper/` | The paper as submitted, and a corrected copy with an abstract and fixes. The corrected copy was not submitted. |
 | `1_Stata_Log_Files/` | Stata logs (.smcl) and PDF copies for each stage of the analysis. |
-| `2_Stata_Do_Files/` | The four do-files that produced the logs. Run them in numeric order. |
+| `2_Do_Files/` | The four do-files that produced the logs. Run them in numeric order. |
 | `3_Stata_Data_Files/` | Starting data, final data, final data plus regional price parities, and the regional price parity input file. |
 | `4_Outreg_Tables_Used_in_Paper/` | The tables exported from Stata that appear in the paper. |
 
