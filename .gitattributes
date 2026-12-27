@@ -2,3 +2,6 @@
 *.do linguist-language=Stata
 *.smcl linguist-vendored
 *.txt linguist-documentation
+*.doc linguist-vendored
+*.docx linguist-vendored
+*.dta linguist-vendored
